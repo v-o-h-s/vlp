@@ -14,7 +14,7 @@
   --text-secondary: #5F6368;   /* Medium emphasis gray */
   --text-muted: #80868B;       /* Light emphasis gray */
 
-  --primary: oklch(0.205 0 0);          /* Google Blue (Light Theme Primary) */
+  --primary: #1a73e8;          /* Google Blue (Light Theme Primary) */
   --primary-hover: #1765cc;    /* Darker Blue */
   --primary-glow: rgba(26, 115, 232, 0.15);
 
@@ -147,20 +147,23 @@ strong, b {
 
 /* Scrollbar Styling - Blue Theme */
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
   background: #E8F0FE;
+
 }
 
 ::-webkit-scrollbar-thumb {
   background: #1a73e8;
-  border-radius: 99px;
+  border-radius: 114px;
+
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #1557b0;
+
 }
 
 /* Glass Panel Effect - Light Theme */

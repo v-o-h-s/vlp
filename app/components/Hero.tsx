@@ -3,15 +3,10 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { FaPlay, FaArrowRight } from "react-icons/fa";
-import ProductPreview from "./ProductPreview";
 import AiBadgeAnimation from "./AiBadgeAnimation";
 
-import RippleGrid from "@/components/RippleGrid";
 import Hyperspeed from "@/components/Hyperspeed";
-import Orb from "@/components/Orb";
-import Squares from "@/components/Squares";
-import Threads from "@/components/Threads";
-import { GridScan } from "@/components/GridScan";
+
 export default function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
@@ -78,7 +73,7 @@ export default function Hero() {
       // Initial delay to let entrance finish
       rotateTl.delay(2.5);
 
-      const steps = [20, 40, 60, 80];
+      const steps = [25, 50, 75];
 
       steps.forEach((stepPercent) => {
         rotateTl.to(".rotating-text-track", {
@@ -182,9 +177,6 @@ export default function Hero() {
                   </span>
                   <span className="block px-2 py-2 font-outfit text-blue-600 drop-shadow-lg h-[1.2em] leading-none whitespace-nowrap">
                     WITH MAGIC.
-                  </span>
-                  <span className="block px-2 py-2 font-outfit text-blue-600 drop-shadow-lg h-[1.2em] leading-none whitespace-nowrap">
-                    FOR GENIUSES.
                   </span>
                   {/* Clone of the first item for seamless looping */}
                   <span className="block px-2 py-2 font-outfit text-blue-600 drop-shadow-lg h-[1.2em] leading-none whitespace-nowrap">

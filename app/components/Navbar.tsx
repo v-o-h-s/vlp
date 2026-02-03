@@ -8,11 +8,13 @@ import { useLayoutEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
+import { useRouter } from "next/navigation";
 
 // Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Navbar() {
+  const router = useRouter();
   const isMobile = useIsMobile();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
@@ -27,9 +29,9 @@ export default function Navbar() {
   const navLinks = [
     { name: "Features", href: "/#features", sectionId: "features" },
     { name: "How It Works", href: "/#how-it-works", sectionId: "how-it-works" },
-    { name: "Students", href: "/students", sectionId: "features" },
-    { name: "Integrations", href: "/integrations", sectionId: "features" },
-    { name: "Pricing", href: "/pricing", sectionId: "pricing" },
+    { name: "Students", href: "/#students", sectionId: "features" },
+    { name: "Integrations", href: "/#integrations", sectionId: "features" },
+    { name: "Pricing", href: "/#pricing", sectionId: "pricing" },
     { name: "FAQ", href: "/#faq", sectionId: "faq" },
     { name: "Developer", href: "/#developer", sectionId: "developer" },
   ];
@@ -191,8 +193,13 @@ export default function Navbar() {
           </Link>
 
           <div className="flex items-center gap-2">
-            <button className="text-xs font-bold bg-primary text-white px-4 py-1.5 rounded-full">
-              Try Free
+            <button
+              className="btn-primary text-xs px-4 py-1.5"
+              onClick={() =>
+                router.push(process.env.NEXT_PUBLIC_DASHBOARD_URL!)
+              }
+            >
+              Sign In
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -311,7 +318,12 @@ export default function Navbar() {
       </div>
 
       {/* CTA Button */}
-      <button className="btn-primary py-2 text-sm px-6">Try it Free</button>
+      <button
+        className="btn-primary py-2 text-sm px-6"
+        onClick={() => router.push(process.env.NEXT_PUBLIC_DASHBOARD_URL!)}
+      >
+        Sign in
+      </button>
     </nav>
   );
 }
