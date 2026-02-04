@@ -20,9 +20,9 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Vollio - Read Less. Understand More. | AI-Powered Document Reader",
+  title: "Vollio - Take Your Document Viewing to the Next Level",
   description:
-    "The AI-powered document reader for students. Get instant explanations, smart highlights, auto-generated quizzes, and flashcards. Study smarter, not harder.",
+    "The AI-powered document reader for professionals and researchers. Unlock instant explanations, smart highlights, and automated insights. Read efficiently and understand complex information faster.",
 };
 
 export default function RootLayout({

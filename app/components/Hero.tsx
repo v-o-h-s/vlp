@@ -4,15 +4,16 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { FaPlay, FaArrowRight } from "react-icons/fa";
 import AiBadgeAnimation from "./AiBadgeAnimation";
-
+import { useRouter } from "next/navigation";
 import Hyperspeed from "@/components/Hyperspeed";
 
 export default function Hero() {
+  const router = useRouter();
   const heroRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const subtextRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
-  const previewRef = useRef<HTMLDivElement>(null);
+  const previewRef = useRef<HTMLDivElement>(null);  
   const badgeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -193,8 +194,8 @@ export default function Hero() {
             className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-10 leading-relaxed opacity-0"
           >
             The AI-powered document reader that helps you study smarter with
-            intelligent notes, instant explanations, auto-generated quizzes, and
-            flashcards.
+            intelligent notes, instant explanations, auto-generated quizzes,
+            flashcards, and more
           </p>
 
           {/* CTA Buttons */}
@@ -202,19 +203,29 @@ export default function Hero() {
             ref={ctaRef}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0"
           >
-            <button className="group relative flex items-center gap-2 px-6 py-2.5 bg-black text-white rounded-full font-medium text-sm border border-transparent overflow-hidden hover:border-black hover:shadow-lg hover:shadow-black/10 cursor-pointer transition-all duration-300">
+            <button
+              className="group relative flex items-center gap-2 px-6 py-2.5 bg-black text-white rounded-full font-medium text-sm border border-transparent overflow-hidden hover:border-black hover:shadow-lg hover:shadow-black/10 cursor-pointer transition-all duration-300"
+              onClick={() => router.push("https://dashboard.vollio.xyz")}
+            >
               {/* Sliding Background from Right */}
               <div className="absolute right-0 top-0 h-full w-0 bg-white transition-all duration-300 ease-out group-hover:w-full"></div>
 
               <span className="relative z-10 font-outfit group-hover:text-black transition-colors duration-300">
-                Try it Free
+                Try it for free
               </span>
               <FaArrowRight
                 size={14}
                 className="relative z-10 group-hover:text-black transition-all duration-200 ease-out group-hover:translate-x-1"
               />
             </button>
-            <button className="group relative flex items-center gap-2 px-6 py-2.5 bg-white text-blue-600 rounded-full font-medium text-sm border border-gray-200 overflow-hidden transition-all duration-300 hover:border-blue-600 hover:shadow-lg hover:shadow-blue-500/20 cursor-pointer">
+            <button
+              className="group relative flex items-center gap-2 px-6 py-2.5 bg-white text-blue-600 rounded-full font-medium text-sm border border-gray-200 overflow-hidden transition-all duration-300 hover:border-blue-600 hover:shadow-lg hover:shadow-blue-500/20 cursor-pointer"
+              onClick={() =>
+                document
+                  .getElementById("product-demo")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
+            >
               {/* Expanding Background Circle - Centered on the icon approx 30px from left */}
               <div className="absolute left-[30px] top-1/2 -translate-x-1/2 -translate-y-1/2 w-0 h-0 bg-blue-600 rounded-full group-hover:w-[300px] group-hover:h-[300px] transition-all duration-500 ease-out"></div>
 

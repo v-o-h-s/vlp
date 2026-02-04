@@ -30,7 +30,7 @@ export default function ProductPreview() {
             trigger: containerRef.current,
             start: "top 85%",
             end: "center center",
-            scrub:1
+            scrub: 1,
           },
         },
       );
@@ -42,6 +42,7 @@ export default function ProductPreview() {
   return (
     <div
       ref={containerRef}
+      id="product-demo"
       className="relative mx-2 will-change-transform hero-preview rounded-2xl shadow-2xl overflow-hidden bg-gray-900 border border-white/10 aspect-[21/10] group cursor-pointer px-4"
     >
       {/* Thumbnail Background */}
