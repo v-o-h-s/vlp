@@ -1,12 +1,14 @@
 "use client";
 
-import { useRef, useLayoutEffect } from "react";
+import { useRef, useLayoutEffect, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FaPlay } from "react-icons/fa";
+import { Player } from "@remotion/player";
+import { MyVideo } from "@/remotion/MyVideo";
 
 export default function ProductPreview() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -43,37 +45,49 @@ export default function ProductPreview() {
     <div
       ref={containerRef}
       id="product-demo"
-      className="relative mx-2 will-change-transform hero-preview rounded-2xl shadow-2xl overflow-hidden bg-gray-900 border border-white/10 aspect-[21/10] group cursor-pointer px-4"
+      className="relative mx-2 will-change-transform hero-preview rounded-2xl shadow-2xl overflow-hidden bg-gray-950 border border-white/10 aspect-[21/10] group cursor-pointer"
+      onClick={() => setIsPlaying(true)}
     >
-      {/* Thumbnail Background */}
-      <div className="absolute inset-0 bg-linear-to-br from-gray-900 via-blue-900/20 to-gray-900 z-0" />
+      <div className="absolute inset-0 z-0">
+        <Player
+          component={MyVideo}
+          durationInFrames={330}
+          compositionWidth={1920}
+          compositionHeight={1080}
+          fps={30}
+          style={{
+            width: "100%",
+            height: "100%",
+          }}
+          controls
+          autoPlay
+          loop
+        />
+      </div>
 
-      {/* Grid Pattern Overlay */}
-      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 z-0 mix-blend-overlay" />
-      <div className="absolute inset-0 grid-pattern opacity-10 z-0" />
+      {!isPlaying && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center z-10 bg-black/40 backdrop-blur-sm transition-opacity duration-500 group-hover:bg-black/20">
+          <div className="relative flex items-center justify-center">
+            {/* Ripple Effect */}
+            <div className="absolute w-20 h-20 bg-blue-500/30 rounded-full animate-ping opacity-75" />
+            <div className="absolute w-20 h-20 bg-blue-500/20 rounded-full blur-xl" />
 
-      {/* Play Button Container */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center z-10 transition-transform duration-500 group-hover:scale-105">
-        <div className="relative flex items-center justify-center">
-          {/* Ripple Effect */}
-          <div className="absolute w-20 h-20 bg-blue-500/30 rounded-full animate-ping opacity-75" />
-          <div className="absolute w-20 h-20 bg-blue-500/20 rounded-full blur-xl" />
+            {/* Play Button */}
+            <div className="relative w-20 h-20 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 group-hover:bg-white/20 group-hover:border-white/40 group-hover:shadow-blue-500/20">
+              <div className="w-0 h-0 border-t-[10px] border-t-transparent border-l-[18px] border-l-white border-b-[10px] border-b-transparent ml-1" />
+            </div>
+          </div>
 
-          {/* Button */}
-          <div className="relative w-20 h-20 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 group-hover:bg-white/20 group-hover:border-white/40 group-hover:shadow-blue-500/20">
-            <FaPlay className="ml-1 text-3xl text-white drop-shadow-md" />
+          <div className="mt-6 text-center">
+            <h3 className="text-2xl font-bold text-white tracking-tight mb-2 drop-shadow-lg">
+              Explore Vollio
+            </h3>
+            <p className="text-blue-200/80 font-medium text-sm tracking-wide uppercase">
+              Interact with the demo
+            </p>
           </div>
         </div>
-
-        <div className="mt-6 text-center">
-          <h3 className="text-2xl font-bold text-white tracking-tight mb-2 drop-shadow-lg">
-            See Vollio in Action
-          </h3>
-          <p className="text-blue-200/80 font-medium text-sm tracking-wide uppercase">
-            Watch the 2 min demo
-          </p>
-        </div>
-      </div>
+      )}
     </div>
   );
 }
