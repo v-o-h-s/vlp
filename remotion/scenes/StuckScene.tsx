@@ -108,6 +108,7 @@ export const StuckScene: React.FC = () => {
           textShadow: "0 10px 40px rgba(0, 0, 0, 0.5)",
           maxWidth: "90%",
           transform: `translateX(${textMoveX}px) scale(${textScale})`,
+          zIndex: 1,
         }}
       >
         {words.map((word, i) => {

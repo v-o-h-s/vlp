@@ -51,7 +51,7 @@ export default function ProductPreview() {
       <div className="absolute inset-0 z-0">
         <Player
           component={MyVideo}
-          durationInFrames={330}
+          durationInFrames={700}
           compositionWidth={1920}
           compositionHeight={1080}
           fps={30}

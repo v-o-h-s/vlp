@@ -5,6 +5,9 @@ import { BrowserScene } from "./scenes/BrowserScene";
 import { GlobalCursor } from "./scenes/GlobalCursor";
 import { TextOverlayScene } from "./scenes/TextOverlayScene";
 import { VollioIntroduction } from "./scenes/VollioIntroduction";
+import { ProductionDefinition } from "./scenes/ProductionDefintion";
+
+import { ProductionCursor } from "./scenes/ProductionCursor";
 
 export const MyVideo: React.FC = () => {
   return (
@@ -21,8 +24,14 @@ export const MyVideo: React.FC = () => {
       <Series.Sequence durationInFrames={140}>
         <TextOverlayScene />
       </Series.Sequence>
-      <Series.Sequence durationInFrames={150}>
+      <Series.Sequence durationInFrames={310}>
         <VollioIntroduction />
+      </Series.Sequence>
+      <Series.Sequence durationInFrames={300}>
+        <AbsoluteFill>
+          <ProductionDefinition />
+          <ProductionCursor />
+        </AbsoluteFill>
       </Series.Sequence>
     </Series>
   );

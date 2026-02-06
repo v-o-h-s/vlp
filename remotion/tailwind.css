@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@source "..";
+@source "../app";
+@source "../components";
+@source "../remotion";
