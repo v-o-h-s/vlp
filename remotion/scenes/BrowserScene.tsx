@@ -7,6 +7,8 @@ import {
   useVideoConfig,
   Easing,
 } from "remotion";
+import { StatusText } from "./StatusText";
+import { HiSparkles } from "react-icons/hi";
 
 export const BrowserScene: React.FC = () => {
   const frame = useCurrentFrame();
@@ -28,8 +30,8 @@ export const BrowserScene: React.FC = () => {
 
   const rotateY = interpolate(
     frame,
-    [0, 15, 33, 50, 60],
-    [0, -5, -5, 5, 8], // Lean left on clicks, right on expanding content
+    [0, 15, 33, 50, 60, 75],
+    [0, -5, -5, 5, 8, 0], // Lean left on clicks, right on expanding content, then straight for typing
     { easing: Easing.inOut(Easing.quad), extrapolateRight: "clamp" },
   );
 
@@ -47,7 +49,138 @@ export const BrowserScene: React.FC = () => {
   // 2. Tab 1 -> 2 at frame 33
   // Exit: -100px (Up), Enter: +100px (Down)
 
+  // New animations for AI Chat transition at frame 33
+  const browserTranslateY = interpolate(
+    frame,
+    [45, 60],
+    [30, 5], // Move up by 180px
+    {
+      easing: Easing.inOut(Easing.quad),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
+
+  const maskGradientStop = interpolate(
+    frame,
+    [33, 45],
+    [85, 120], // Move gradient stop from 85% to 120% (effectively removing mask)
+    {
+      easing: Easing.inOut(Easing.quad),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
+
+  // Frame 60+: Focus on Input & Typing
+  const inputFocusScale = interpolate(
+    frame,
+    [60, 75, 90, 105],
+    [1, 1.4, 1.4, 1],
+    {
+      easing: Easing.inOut(Easing.quad),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
+
+  const inputFocusTranslateY = interpolate(
+    frame,
+    [60, 75, 90, 105],
+    [0, -150, -150, 0],
+    {
+      easing: Easing.inOut(Easing.quad),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
+
+  const inputBorderColor = interpolate(
+    frame,
+    [60, 65],
+    [0, 1], // 0: #e5e7eb, 1: #3b82f6
+    { extrapolateRight: "clamp" },
+  );
+
+  const activeBorder = inputBorderColor >= 0.5 ? "#3b82f6" : "#e5e7eb";
+  const activeShadow =
+    inputBorderColor >= 0.5
+      ? "0 0 0 4px rgba(59, 130, 246, 0.2)"
+      : "0 2px 6px rgba(0,0,0,0.02)";
+
+  // Typing Effect
+  const typingText = "why did it happen?";
+  const charsToShow = Math.floor(
+    interpolate(frame, [65, 85], [0, typingText.length], {
+      extrapolateRight: "clamp",
+      extrapolateLeft: "clamp",
+    }),
+  );
+  const currentTypedText =
+    frame > 90 ? "" : typingText.substring(0, charsToShow);
+
+  // Chat Interaction Logic
+  const showUserMessage = frame > 90;
+  // 90 (start) + 30 (1s wait) = 120
+  const aiResponseFrame = 120;
+  const showThinking = frame > 95 && frame < aiResponseFrame;
+  const showAiResponse = frame >= aiResponseFrame;
+
+  const aiResponseScale = spring({
+    frame: frame - aiResponseFrame,
+    fps,
+    config: {
+      damping: 15,
+      mass: 0.1,
+      stiffness: 200,
+    },
+  });
+
+  const submitButtonBgInterpolation = interpolate(
+    frame,
+    [65, 70, 90, 95],
+    [0, 1, 1, 0],
+    {
+      extrapolateRight: "clamp",
+      extrapolateLeft: "clamp",
+    },
+  );
+
+  const submitButtonBg =
+    submitButtonBgInterpolation > 0.5 ? "#3b82f6" : "#e5e7eb";
+  const submitButtonColor =
+    submitButtonBgInterpolation > 0.5 ? "#ffffff" : "#6b7280";
+
   const tabs = ["Documents", "Notes", "AI Chat"];
+
+  // Collapse in pieces logic (Starts at frame 125)
+  const collapseStart = 125;
+  const getPieceTransform = (f: number, delay: number, side: number = 1) => {
+    const p = interpolate(
+      f,
+      [collapseStart + delay, collapseStart + delay + 45],
+      [0, 1],
+      {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+        easing: Easing.in(Easing.exp),
+      },
+    );
+    return {
+      y: p * 1200,
+      r: p * 45 * side,
+      x: p * 100 * side,
+      o: 1 - p,
+    };
+  };
+
+  const pHeader = getPieceTransform(frame, 0, -1);
+  const pSidebar = getPieceTransform(frame, 15, -0.5);
+  const pInput = getPieceTransform(frame, 5, 0.8);
+  const pWelcome = getPieceTransform(frame, 25, -1.2);
+  const pUserMsg = getPieceTransform(frame, 35, 1.1);
+  const pAiMsg = getPieceTransform(frame, 45, -0.9);
+  const pWindow = getPieceTransform(frame, 0, 0.2); // Initial window fall
 
   return (
     <AbsoluteFill
@@ -56,17 +189,19 @@ export const BrowserScene: React.FC = () => {
         display: "flex",
         alignItems: "center",
         justifyContent: "flex-start",
-        paddingTop: "30%",
+        paddingTop: `${browserTranslateY}%`,
         perspective: "1200px", // Enable 3D space
+        zIndex: 10,
       }}
     >
       {/* Status Text */}
+      <StatusText />
 
       {/* Browser Window */}
       <div
         style={{
           width: "85%",
-          height: "90%",
+          height: "100vh",
           backgroundColor: "#ffffff",
           borderRadius: 24,
           border: "1px solid rgba(0, 0, 0, 0.1)",
@@ -74,12 +209,11 @@ export const BrowserScene: React.FC = () => {
           overflow: "hidden",
           display: "flex",
           flexDirection: "column",
-          zIndex: 1,
-          transform: `scale(${panelScale}) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
-          opacity: panelOpacity,
-          maskImage: "linear-gradient(to bottom, black 70%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, black 70%, transparent 100%)",
+          zIndex: 4,
+          transform: `scale(${panelScale * inputFocusScale}) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(${inputFocusTranslateY + pWindow.y}px) translateX(${pWindow.x}px) rotate(${pWindow.r}deg)`,
+          opacity: panelOpacity * pWindow.o,
+          maskImage: `linear-gradient(to bottom, black ${maskGradientStop}%, transparent 100%)`,
+          WebkitMaskImage: `linear-gradient(to bottom, black ${maskGradientStop}%, transparent 100%)`,
           transformStyle: "preserve-3d", // Better rendering
         }}
       >
@@ -92,7 +226,10 @@ export const BrowserScene: React.FC = () => {
             alignItems: "center",
             padding: "0 20px",
             gap: 12,
+            zIndex: 100,
             borderBottom: "1px solid rgba(0, 0, 0, 0.06)",
+            transform: `translateY(${pHeader.y}px) translateX(${pHeader.x}px) rotate(${pHeader.r}deg)`,
+            opacity: pHeader.o,
           }}
         >
           {/* Window Controls */}
@@ -556,6 +693,8 @@ export const BrowserScene: React.FC = () => {
                 padding: 16,
                 display: "flex",
                 flexDirection: "column",
+                transform: `translateY(${pSidebar.y}px) translateX(${pSidebar.x}px) rotate(${pSidebar.r}deg)`,
+                opacity: pSidebar.o,
               }}
             >
               <div
@@ -615,6 +754,7 @@ export const BrowserScene: React.FC = () => {
                 display: "flex",
                 flexDirection: "column",
                 position: "relative",
+                height: "100%",
               }}
             >
               <div
@@ -627,127 +767,183 @@ export const BrowserScene: React.FC = () => {
                   overflow: "hidden",
                 }}
               >
-                {/* User */}
                 <div
                   style={{
-                    alignSelf: "flex-end",
+                    flex: 1,
                     display: "flex",
-                    gap: 12,
-                    maxWidth: "80%",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 24,
+                    marginTop: 40,
+                    transform: `translateY(${pWelcome.y}px) translateX(${pWelcome.x}px) rotate(${pWelcome.r}deg)`,
+                    opacity: pWelcome.o,
                   }}
                 >
                   <div
                     style={{
-                      padding: "16px 20px",
-                      backgroundColor: "#f3f4f6",
-                      borderRadius: "20px 20px 4px 20px",
-                      color: "#1f2937",
-                      fontSize: 16,
-                      lineHeight: 1.5,
+                      width: 64,
+                      height: 64,
+                      borderRadius: "50%",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontSize: 32,
+                      color: "#030712",
                     }}
                   >
-                    Can you explain the Heisenberg Uncertainty Principle simply?
+                    <HiSparkles />
                   </div>
                   <div
                     style={{
-                      width: 36,
-                      height: 36,
-                      borderRadius: "50%",
-                      backgroundColor: "#dbeafe",
+                      fontSize: 28,
+                      fontWeight: 700,
+                      color: "#1f2937",
+                      textAlign: "center",
                     }}
-                  />
+                  >
+                    How can I help you today?
+                  </div>
                 </div>
 
-                {/* AI */}
-                <div
-                  style={{
-                    alignSelf: "flex-start",
-                    display: "flex",
-                    gap: 12,
-                    maxWidth: "80%",
-                  }}
-                >
+                {/* Chat History - User Message */}
+                {showUserMessage && (
                   <div
                     style={{
-                      width: 36,
-                      height: 36,
-                      borderRadius: 6,
-                      backgroundColor: "#10a37f",
-                    }}
-                  />
-                  <div
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 10,
+                      alignSelf: "flex-end",
+                      backgroundColor: "#f3f4f6",
+                      padding: "12px 16px",
+                      borderRadius: "12px 12px 0 12px",
+                      maxWidth: "80%",
+                      fontSize: 15,
+                      color: "#1f2937",
+                      marginTop: 20,
+                      boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
+                      transform: `translateY(${pUserMsg.y}px) translateX(${pUserMsg.x}px) rotate(${pUserMsg.r}deg)`,
+                      opacity: pUserMsg.o,
                     }}
                   >
-                    <div
-                      style={{
-                        fontSize: 14,
-                        fontWeight: 600,
-                        color: "#1f2937",
-                      }}
-                    >
-                      ChatGPT
-                    </div>
-                    <div
-                      style={{
-                        color: "#374151",
-                        fontSize: 16,
-                        lineHeight: 1.6,
-                      }}
-                    >
-                      Sure! Imagine you're taking a photo of a moving car.
-                      <br />
-                      <br />
-                      If you use a fast shutter speed, you freeze the car's
-                      position perfectly (you know <b>where</b> it is), but it
-                      looks like it's standing still (you lose info on its{" "}
-                      <b>speed</b>).
-                    </div>
-                    <div
-                      style={{
-                        width: "90%",
-                        height: 12,
-                        backgroundColor: "#f3f4f6",
-                        borderRadius: 2,
-                      }}
-                    />
+                    why did it happen?
                   </div>
-                </div>
+                )}
+
+                {/* AI Thinking Bubble */}
+                {showThinking && (
+                  <div
+                    style={{
+                      alignSelf: "flex-start",
+                      display: "flex",
+                      gap: 4,
+                      padding: "16px 20px",
+                      backgroundColor: "#ffffff",
+                      border: "1px solid #e5e7eb",
+                      borderRadius: "12px 12px 12px 0",
+                      marginTop: 10,
+                      boxShadow: "0 2px 4px rgba(0,0,0,0.02)",
+                    }}
+                  >
+                    {[0, 1, 2].map((i) => (
+                      <div
+                        key={i}
+                        style={{
+                          width: 8,
+                          height: 8,
+                          backgroundColor: "#9ca3af",
+                          borderRadius: "50%",
+                          animation: `bounce 1.4s infinite ease-in-out both`,
+                          animationDelay: `${i * 0.16}s`,
+                          opacity: interpolate(
+                            frame % 30,
+                            [0, 15, 30],
+                            [0.3, 1, 0.3], // simple manual pulse if keyframes aren't available
+                          ),
+                        }}
+                      />
+                    ))}
+                  </div>
+                )}
+
+                {/* AI Response */}
+                {showAiResponse && (
+                  <div
+                    style={{
+                      alignSelf: "flex-start",
+                      padding: "12px 16px",
+                      backgroundColor: "#ffffff",
+                      border: "1px solid #e5e7eb",
+                      borderRadius: "12px 12px 12px 0",
+                      maxWidth: "80%",
+                      fontSize: 15,
+                      color: "#1f2937",
+                      marginTop: 10,
+                      boxShadow: "0 2px 4px rgba(0,0,0,0.02)",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 8,
+                      transform: `scale(${aiResponseScale}) translateY(${pAiMsg.y}px) translateX(${pAiMsg.x}px) rotate(${pAiMsg.r}deg)`,
+                      transformOrigin: "bottom left",
+                      opacity: pAiMsg.o,
+                    }}
+                  >
+                    nothing ever happens bro, go touch some grass.
+                  </div>
+                )}
               </div>
 
               {/* Input Area */}
               <div
-                style={{ padding: "20px 40px", borderTop: "1px solid #f3f4f6" }}
+                style={{
+                  padding: "20px 40px",
+                  borderTop: "1px solid #f3f4f6",
+                  display: "flex",
+                  justifyContent: "center",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  transform: `translateY(${pInput.y}px) translateX(${pInput.x}px) rotate(${pInput.r}deg)`,
+                  opacity: pInput.o,
+                }}
               >
                 <div
                   style={{
-                    width: "100%",
+                    width: "80%",
                     height: 50,
-                    border: "1px solid #e5e7eb",
+                    border: `1px solid ${activeBorder}`,
                     borderRadius: 12,
                     padding: 12,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    boxShadow: "0 2px 6px rgba(0,0,0,0.02)",
+                    boxShadow: activeShadow,
+                    transition: "border-color 0.2s, box-shadow 0.2s",
                   }}
                 >
-                  <div style={{ color: "#9ca3af", fontSize: 14 }}>
-                    Send a message...
+                  <div
+                    style={{
+                      color: currentTypedText ? "#1f2937" : "#9ca3af",
+                      fontSize: 14,
+                    }}
+                  >
+                    {currentTypedText || "Send a message..."}
+                    {frame > 60 && frame % 10 < 5 && (
+                      <span
+                        style={{
+                          borderRight: "2px solid #3b82f6",
+                          marginLeft: 2,
+                        }}
+                      ></span>
+                    )}
                   </div>
                   <div
                     style={{
                       width: 28,
                       height: 28,
-                      backgroundColor: "#e5e7eb",
+                      backgroundColor: submitButtonBg,
                       borderRadius: 6,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      color: "#6b7280",
+                      color: submitButtonColor,
+                      transition: "background-color 0.2s, color 0.2s",
                     }}
                   >
                     ↑

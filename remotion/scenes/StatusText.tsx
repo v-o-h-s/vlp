@@ -8,7 +8,9 @@ export const StatusText: React.FC<{ panelOpacity?: number }> = ({
   const frame = useCurrentFrame();
   const opacity =
     panelOpacity ??
-    interpolate(frame, [0, 5], [0, 1], { extrapolateRight: "clamp" });
+    interpolate(frame, [0, 5, 50, 60], [0, 1, 1, 0], {
+      extrapolateRight: "clamp",
+    });
 
   // Logic for the transition at Frame 33
   // We swap the text content at frame 33.
