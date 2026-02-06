@@ -28,10 +28,15 @@ export const TextOverlayScene: React.FC = () => {
     let transform = "";
     let extraStyle: React.CSSProperties = {};
 
+    const exitScale = interpolate(exit, [0, 1], [1, 1.05], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+
     if (type === "vibrate") {
       const vibrateX = Math.sin(frame * 2) * 2 * (1 - exit);
       const translateY = interpolate(enter, [0, 1], [20, 0]);
-      transform = `translateY(${translateY}px) translateX(${vibrateX}px)`;
+      transform = `translateY(${translateY}px) translateX(${vibrateX}px) scale(${exitScale})`;
     }
 
     if (type === "heavy") {
@@ -39,7 +44,7 @@ export const TextOverlayScene: React.FC = () => {
         easing: Easing.out(Easing.back(1.5)),
       });
       const shakeY = Math.sin(frame * 0.5) * 2;
-      transform = `scale(${scale}) translateY(${shakeY}px)`;
+      transform = `scale(${scale * exitScale}) translateY(${shakeY}px)`;
       extraStyle = {
         textShadow: "0 10px 20px rgba(0,0,0,0.2)",
       };
@@ -48,14 +53,18 @@ export const TextOverlayScene: React.FC = () => {
     if (type === "glow") {
       const glowPulse = interpolate(Math.sin(frame * 0.1), [-1, 1], [10, 25]);
       extraStyle = {
-        color: "#3b82f6",
+        color: "#2563eb",
         textShadow: `0 0 ${glowPulse}px rgba(59, 130, 246, 0.4)`,
       };
       const translateY = interpolate(enter, [0, 1], [15, 0]);
-      transform = `translateY(${translateY}px)`;
+      transform = `translateY(${translateY}px) scale(${exitScale})`;
     }
 
     if (type === "messy") {
+      const exitScale = interpolate(exit, [0, 1], [1, 1.1], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      });
       return (
         <div
           style={{
@@ -71,6 +80,8 @@ export const TextOverlayScene: React.FC = () => {
             display: "flex",
             justifyContent: "center",
             gap: "2px",
+            opacity: 1 - exit,
+            transform: `scale(${exitScale})`,
           }}
         >
           {text.split("").map((char, i) => {
@@ -81,18 +92,8 @@ export const TextOverlayScene: React.FC = () => {
               extrapolateRight: "clamp",
               easing: Easing.out(Easing.back(1.5)),
             });
-            const charExit = interpolate(
-              charRelativeFrame,
-              [duration - 10, duration],
-              [0, 1],
-              {
-                extrapolateLeft: "clamp",
-                extrapolateRight: "clamp",
-                easing: Easing.in(Easing.quad),
-              },
-            );
 
-            const charOpacity = charEnter * (1 - charExit);
+            const charOpacity = charEnter;
             const charDrift = Math.sin(frame * 0.1 + i) * 5;
 
             return (
@@ -139,8 +140,8 @@ export const TextOverlayScene: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: "white" }}>
       {renderFloatingText("AI needs Context.", 0, 25, "vibrate")}
       {renderFloatingText("no organized notes", 30, 35, "messy")}
-      {renderFloatingText("less productive", 79, 35, "heavy")}
-      {renderFloatingText("what is the solution?", 110, 60, "glow")}
+      {renderFloatingText("less productive", 70, 35, "heavy")}
+      {renderFloatingText("what is the solution?", 110, 20, "glow")}
     </AbsoluteFill>
   );
 };
