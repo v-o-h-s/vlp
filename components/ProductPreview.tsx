@@ -3,12 +3,10 @@
 import { useRef, useLayoutEffect, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Player, PlayerRef } from "@remotion/player";
-import { MyVideo } from "@/remotion/MyVideo";
 
 export default function ProductPreview() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const playerRef = useRef<PlayerRef>(null);
+
   const [isPlaying, setIsPlaying] = useState(false);
 
   // ... (useLayoutEffect remains the same)
@@ -51,25 +49,14 @@ export default function ProductPreview() {
       className="relative mx-2 will-change-transform hero-preview rounded-2xl shadow-2xl overflow-hidden bg-gray-950 border border-white/10 aspect-[21/10] group cursor-pointer"
       onClick={() => {
         setIsPlaying(true);
-        playerRef.current?.play();
+        // playerRef.current?.play();
       }}
     >
       <div className="absolute inset-0 z-0">
-        <Player
-          ref={playerRef}
-          component={MyVideo}
-          durationInFrames={1400}
-          compositionWidth={1920}
-          compositionHeight={1080}
-          fps={30}
-          style={{
-            width: "100%",
-            height: "100%",
-          }}
-          controls
-          loop
-          clickToPlay={true}
-        />
+        {/* Video Placeholder */}
+        <div className="w-full h-full flex items-center justify-center bg-gray-900 text-gray-400">
+          <p>The product video is currently unavailable.</p>
+        </div>
       </div>
 
       {!isPlaying && (
