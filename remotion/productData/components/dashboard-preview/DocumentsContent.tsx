@@ -5,13 +5,39 @@ import { mockFolders, mockFiles } from "../../mockData";
 
 interface DocumentsContentProps {
   viewMode: ViewMode;
+  newFileAdded?: boolean;
 }
 
-export function DocumentsContent({ viewMode }: DocumentsContentProps) {
+export function DocumentsContent({
+  viewMode,
+  newFileAdded,
+}: DocumentsContentProps) {
   const folders = mockFolders;
-  const documents = mockFiles;
+  let documents = mockFiles;
+
+  if (newFileAdded) {
+    documents = [
+      {
+        id: "new-1",
+        name: "Lab_Report_Template.docx",
+        type: "file",
+        updatedAt: new Date().toISOString(),
+        url: "#",
+        folderId: "null",
+        createdAt: new Date().toISOString(),
+        userId: "demo",
+        status: "ready",
+        summary: "",
+        metadata: {},
+      },
+      ...mockFiles,
+    ];
+  }
 
   const isGrid = viewMode === "grid";
+
+  // ... rest of component ...
+  // (styles logic unchanged)
 
   const containerStyle = isGrid
     ? {
@@ -49,6 +75,7 @@ export function DocumentsContent({ viewMode }: DocumentsContentProps) {
   return (
     <div style={containerStyle}>
       {folders.map((folder) => (
+        // ... folder rendering (unchanged)
         <div
           key={folder.id}
           className="hover:bg-neutral-200 bg-neutral-50 border border-neutral-200"
@@ -83,12 +110,30 @@ export function DocumentsContent({ viewMode }: DocumentsContentProps) {
         </div>
       ))}
 
-      {documents.map((doc) => (
+      {documents.map((doc, index) => (
         <div
           key={doc.id}
           className="hover:bg-neutral-200 bg-neutral-50 border border-neutral-200"
-          style={itemBaseStyle}
+          style={{
+            ...itemBaseStyle,
+            // Add a simple pop-in animation for the new file
+            animation:
+              newFileAdded && index === 0
+                ? "popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards"
+                : "none",
+            opacity: newFileAdded && index === 0 ? 0 : 1, // Start hidden for animation
+            // Define keyframes in global CSS or style tag if needed, but for now assuming global styles or inline keyframes
+          }}
         >
+          <style>
+            {`
+              @keyframes popIn {
+                0% { transform: scale(0.5); opacity: 0; }
+                100% { transform: scale(1); opacity: 1; }
+              }
+            `}
+          </style>
+
           <div
             style={{
               display: "flex",

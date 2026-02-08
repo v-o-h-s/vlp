@@ -9,7 +9,15 @@ import { FloatingNavigation } from "./dashboard-preview/FloatingNavigation";
 
 import { useCurrentFrame } from "remotion";
 
-export default function DashboardPreview() {
+export default function DashboardPreview({
+  classroomLabel = "Connect LMS",
+  showDropdown = false,
+  newFileAdded = false,
+}: {
+  classroomLabel?: string;
+  showDropdown?: boolean;
+  newFileAdded?: boolean;
+}) {
   const frame = useCurrentFrame();
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [searchQuery, setSearchQuery] = useState("");
@@ -61,10 +69,11 @@ export default function DashboardPreview() {
               onSearchChange={setSearchQuery}
               viewMode={viewMode}
               onViewModeChange={setViewMode}
-              classroomLabel="Connect LMS"
+              classroomLabel={classroomLabel}
               onClassroomClick={() => {}}
               onUploadClick={() => {}}
               onCreateFolderClick={() => {}}
+              showDropdown={showDropdown}
             />
           </div>
 
@@ -74,7 +83,7 @@ export default function DashboardPreview() {
           />
         </div>
 
-        <DocumentsContent viewMode={viewMode} />
+        <DocumentsContent viewMode={viewMode} newFileAdded={newFileAdded} />
         <FloatingNavigation disableAnimation />
       </div>
       <FloatingNavigation />

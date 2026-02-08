@@ -3,14 +3,17 @@
 import { useRef, useLayoutEffect, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Player } from "@remotion/player";
+import { Player, PlayerRef } from "@remotion/player";
 import { MyVideo } from "@/remotion/MyVideo";
 
 export default function ProductPreview() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const playerRef = useRef<PlayerRef>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
+  // ... (useLayoutEffect remains the same)
   useLayoutEffect(() => {
+    // ... GSAP code
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
@@ -46,12 +49,16 @@ export default function ProductPreview() {
       ref={containerRef}
       id="product-demo"
       className="relative mx-2 will-change-transform hero-preview rounded-2xl shadow-2xl overflow-hidden bg-gray-950 border border-white/10 aspect-[21/10] group cursor-pointer"
-      onClick={() => setIsPlaying(true)}
+      onClick={() => {
+        setIsPlaying(true);
+        playerRef.current?.play();
+      }}
     >
       <div className="absolute inset-0 z-0">
         <Player
+          ref={playerRef}
           component={MyVideo}
-          durationInFrames={700}
+          durationInFrames={1400}
           compositionWidth={1920}
           compositionHeight={1080}
           fps={30}
@@ -60,8 +67,8 @@ export default function ProductPreview() {
             height: "100%",
           }}
           controls
-          autoPlay
           loop
+          clickToPlay={true}
         />
       </div>
 

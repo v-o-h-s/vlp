@@ -19,22 +19,7 @@ interface TextHighlightToolbarProps {
   onExplain?: () => void;
 }
 
-export function TextHighlightToolbar({
-  onCopy = () => {},
-  onHighlight = () => {},
-  onTag = () => {},
-  onNote = () => {},
-  onExplain = () => {},
-}: TextHighlightToolbarProps) {
-  const [isCopied, setIsCopied] = useState(false);
-  const [activeButton, setActiveButton] = useState<string | null>(null);
-
-  const handleCopy = () => {
-    onCopy();
-    setIsCopied(true);
-    setTimeout(() => setIsCopied(false), 2000);
-  };
-
+export function TextHighlightToolbar({}: TextHighlightToolbarProps) {
   const buttonStyle = (isActive: boolean, color: string = "#171717") => ({
     display: "flex",
     alignItems: "center",
@@ -69,33 +54,35 @@ export function TextHighlightToolbar({
         boxShadow:
           "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0,0,0,0.05)",
         border: "1px solid rgba(255,255,255,0.2)",
+        position: "absolute",
+        bottom: "100%",
+        left: "50%",
+        transform: "translateX(-50%)",
+        marginBottom: "10px",
+        zIndex: 10,
       }}
-      className="animate-in fade-in zoom-in duration-300"
+      className="animate-in fade-in zoom-in duration-300 "
     >
       {/* Copy */}
       <div style={{ position: "relative" }}>
         <button
-          onClick={handleCopy}
           style={{
-            ...buttonStyle(isCopied, "#22c55e"),
-            ...(isCopied ? { borderColor: "#22c55e" } : {}),
+            ...buttonStyle(false, "#22c55e"),
           }}
           onMouseEnter={(e) => {
-            if (!isCopied) e.currentTarget.style.backgroundColor = "#f5f5f5";
+            e.currentTarget.style.backgroundColor = "#f5f5f5";
           }}
           onMouseLeave={(e) => {
-            if (!isCopied)
-              e.currentTarget.style.backgroundColor = "transparent";
+            e.currentTarget.style.backgroundColor = "transparent";
           }}
           title="Copy Text"
         >
-          {isCopied ? <Check size={18} /> : <Copy size={18} />}
+          <Copy size={18} />
         </button>
       </div>
 
       {/* Highlight */}
       <button
-        onClick={onHighlight}
         style={buttonStyle(false)}
         onMouseEnter={(e) => {
           e.currentTarget.style.backgroundColor = "rgba(234, 179, 8, 0.1)"; // yellow-500/10
@@ -112,7 +99,6 @@ export function TextHighlightToolbar({
 
       {/* Tag */}
       <button
-        onClick={onTag}
         style={buttonStyle(false)}
         onMouseEnter={(e) => {
           e.currentTarget.style.backgroundColor = "rgba(115, 115, 115, 0.1)"; // neutral-500/10
@@ -127,24 +113,11 @@ export function TextHighlightToolbar({
 
       {/* Note */}
       <button
-        onClick={() => {
-          setActiveButton(activeButton === "note" ? null : "note");
-          onNote();
+        style={{
+          ...buttonStyle(false),
+          backgroundColor: "white",
+          color: "black",
         }}
-        style={buttonStyle(activeButton === "note", "#6366f1")} // indigo-500
-        onMouseEnter={(e) => {
-          if (activeButton !== "note") {
-            e.currentTarget.style.backgroundColor = "rgba(99, 102, 241, 0.1)";
-            e.currentTarget.style.color = "#4f46e5";
-          }
-        }}
-        onMouseLeave={(e) => {
-          if (activeButton !== "note") {
-            e.currentTarget.style.backgroundColor = "transparent";
-            e.currentTarget.style.color = "#171717";
-          }
-        }}
-        title="Add Note"
       >
         <NotebookPen size={18} />
       </button>
@@ -153,7 +126,6 @@ export function TextHighlightToolbar({
 
       {/* Explain (AI) */}
       <button
-        onClick={onExplain}
         style={buttonStyle(false)}
         onMouseEnter={(e) => {
           e.currentTarget.style.backgroundColor = "rgba(168, 85, 247, 0.1)"; // purple-500/10

@@ -4,3 +4,10 @@
 @source "../app";
 @source "../components";
 @source "../remotion";
+
+:root {
+  --font-sans:
+    "SF Pro Display", "SF Pro Text", "SF Pro", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
+}

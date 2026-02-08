@@ -14,6 +14,7 @@ interface DocumentsToolbarProps {
   onClassroomClick: () => void;
   onUploadClick: () => void;
   onCreateFolderClick: () => void;
+  showDropdown?: boolean;
 }
 
 export function DocumentsToolbar({
@@ -25,6 +26,7 @@ export function DocumentsToolbar({
   onClassroomClick,
   onUploadClick,
   onCreateFolderClick,
+  showDropdown,
 }: DocumentsToolbarProps) {
   const buttonBaseStyle: React.CSSProperties = {
     display: "inline-flex",
@@ -76,6 +78,7 @@ export function DocumentsToolbar({
           alignItems: "center",
           gap: "0.5rem",
           flexShrink: 0,
+          position: "relative", // For dropdown positioning
         }}
       >
         <button
@@ -106,7 +109,10 @@ export function DocumentsToolbar({
         </button>
         <button
           onClick={onClassroomClick}
-          style={primaryButtonStyle}
+          style={{
+            ...primaryButtonStyle,
+            position: "relative",
+          }}
           onMouseEnter={(e) =>
             (e.currentTarget.style.backgroundColor = "#262626")
           }
@@ -117,6 +123,82 @@ export function DocumentsToolbar({
           <School size={16} />
           {classroomLabel}
         </button>
+
+        {showDropdown && (
+          <div
+            style={{
+              position: "absolute",
+              top: "120%",
+              right: 50,
+              width: 240,
+              backgroundColor: "white",
+              borderRadius: 8,
+              boxShadow:
+                "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
+              border: "1px solid #e5e5e5",
+              zIndex: 50,
+              padding: "4px 0",
+              animation: "fadeIn 0.2s ease-out forwards",
+              transformOrigin: "top right",
+            }}
+          >
+            <div
+              style={{
+                padding: "8px 16px",
+                fontSize: 12,
+                fontWeight: 600,
+                color: "#9ca3af",
+                textTransform: "uppercase",
+              }}
+            >
+              Classroom Files
+            </div>
+            {[
+              { name: "Biology_101_Syllabus.pdf", size: "2.4 MB" },
+              { name: "Lab_Report_Template.docx", size: "128 KB" },
+              { name: "Cell_Structure_Notes.pdf", size: "4.1 MB" },
+            ].map((file, i) => (
+              <div
+                key={i}
+                style={{
+                  padding: "8px 16px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                  cursor: "pointer",
+                  backgroundColor: i === 1 ? "#f3f4f6" : "transparent", // Highlight middle item for demo
+                }}
+              >
+                <div
+                  style={{
+                    width: 24,
+                    height: 24,
+                    backgroundColor: "#fee2e2",
+                    borderRadius: 4,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "#ef4444",
+                    fontSize: 10,
+                  }}
+                >
+                  PDF
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div
+                    style={{ fontSize: 13, color: "#1f2937", fontWeight: 500 }}
+                  >
+                    {file.name}
+                  </div>
+                  <div style={{ fontSize: 11, color: "#9ca3af" }}>
+                    {file.size}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
         <ViewToggle viewMode={viewMode} onViewModeChange={onViewModeChange} />
       </div>
     </div>

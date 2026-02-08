@@ -5,10 +5,12 @@ import {
   useCurrentFrame,
   Easing,
   useVideoConfig,
+  Sequence,
 } from "remotion";
 
 import DashboardPreview from "../productData/components/DashboardPreview";
 import { DashboardSkeleton } from "../components/DashboardSkeleton";
+import { TopLightScene } from "./TopLightScene";
 
 export const ProductionDefinition: React.FC = () => {
   const frame = useCurrentFrame();
@@ -30,8 +32,53 @@ export const ProductionDefinition: React.FC = () => {
   const translateY = interpolate(entranceProgress, [0, 1], [height * 0.4, 0]);
   const rotateX =
     interpolate(entranceProgress, [0, 1], [15, 0]) + interactRotateX; // combine entrance and interaction
+
+  // Dropdown Interaction (Frame 260+)
+  const showDropdown = frame >= 260 && frame < 290;
+
+  // Browser Bend (RotateY) when document is added (Frame 275)
+  const interactRotateY = interpolate(frame, [272, 275, 280], [0, 5, 0], {
+    easing: Easing.inOut(Easing.cubic),
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
   const opacity = interpolate(entranceProgress, [0, 0.5], [0, 1]);
   const scale = interpolate(entranceProgress, [0, 1], [0.85, 0.95]); // Scales up slightly but stays floating
+  // Zoom Effect targeting top right button
+  // 3D Transform adjustments
+  const zoomScale = interpolate(
+    frame,
+    [230, 245, 280, 305, 310, 320],
+    [1, 1.8, 1.8, 1.2, 1.2, 1],
+    {
+      easing: Easing.bezier(0.25, 0.1, 0.25, 1), // customized cubic bezier for smoother feel
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
+
+  // Pivot point move to top right area
+  const zoomTranslateX = interpolate(
+    frame,
+    [230, 245, 280, 300, 310, 320],
+    [0, -200, -200, 100, 100, 0],
+    {
+      easing: Easing.bezier(0.25, 0.1, 0.25, 1),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
+  const zoomTranslateY = interpolate(
+    frame,
+    [230, 245, 280, 300, 310, 320],
+    [0, 200, 200, 130, 130, 0],
+    {
+      easing: Easing.bezier(0.25, 0.1, 0.25, 1),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
 
   // Content Load Animation
   const contentLoadFrame = 45;
@@ -55,7 +102,8 @@ export const ProductionDefinition: React.FC = () => {
   );
 
   // Blur Effect
-  const blurAmount = interpolate(frame, [100, 115], [0, 8], {
+  // Starts at 100, holds, then fades out after LMS exit
+  const blurAmount = interpolate(frame, [100, 115, 230, 245], [0, 8, 8, 0], {
     easing: Easing.out(Easing.cubic),
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -65,6 +113,31 @@ export const ProductionDefinition: React.FC = () => {
   const urlText = "dashboard.vollio.xyz";
   const tabName = "New Tab";
   const showNewTabIcon = true;
+
+  // Dynamic Button Label (after LMS exit)
+  const classroomLabel = frame > 230 ? "Import from Classroom" : "Connect LMS";
+
+  // Zoom on Button (approx frame 240+)
+  // We need to zoom towards the top right area where the button is.
+  // Transform origin should be set dynamically or roughly
+  const zoomProgress = interpolate(frame, [240, 260], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.inOut(Easing.cubic),
+  });
+
+  const contentScale = interpolate(zoomProgress, [0, 1], [1, 1.5]);
+  const contentTranslateX = interpolate(zoomProgress, [0, 1], [0, -200]); // Move left to center right side
+  const contentTranslateY = interpolate(zoomProgress, [0, 1], [0, 100]); // Move down to center top side
+
+  // 4. Exit Animation (Frame 320+)
+  const exitProgress = interpolate(frame, [320, 345], [0, 1], {
+    easing: Easing.in(Easing.cubic),
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  const exitTranslateY = interpolate(exitProgress, [0, 1], [0, -height]);
 
   return (
     <AbsoluteFill
@@ -76,6 +149,9 @@ export const ProductionDefinition: React.FC = () => {
         justifyContent: "center",
       }}
     >
+      <Sequence from={260}>
+        <TopLightScene />
+      </Sequence>
       <div
         style={{
           width: "90%",
@@ -85,16 +161,17 @@ export const ProductionDefinition: React.FC = () => {
           boxShadow: "0 40px 100px -20px rgba(0,0,0,0.5)", // Deep shadow for depth
           display: "flex",
           flexDirection: "column",
-          transform: `translateY(${translateY}px) rotateX(${rotateX}deg) scale(${scale})`,
-          opacity,
+          transform: `translate(${zoomTranslateX}px, ${zoomTranslateY + exitTranslateY}px) translateY(${translateY}px) rotateX(${rotateX}deg) rotateY(${interactRotateY}deg) scale(${scale * zoomScale})`,
+          opacity: opacity,
           transformStyle: "preserve-3d", // Ensure 3D rendering
-          overflow: "hidden", // Clip content to rounded corners
+          overflow: "visible", // Show dropdown
           filter: `blur(${blurAmount}px)`,
         }}
       >
         {/* Browser Header */}
         <div>
           {/* Tab Bar Section */}
+          // ... // ...
           <div
             style={{
               height: 40,
@@ -167,7 +244,6 @@ export const ProductionDefinition: React.FC = () => {
               {tabName}
             </div>
           </div>
-
           {/* Navigation & Search Bar */}
           <div
             style={{
@@ -238,7 +314,11 @@ export const ProductionDefinition: React.FC = () => {
                 overflowY: "auto",
               }}
             >
-              <DashboardPreview />
+              <DashboardPreview
+                classroomLabel={classroomLabel}
+                showDropdown={showDropdown}
+                newFileAdded={frame > 275}
+              />
             </div>
           </div>
         </div>
