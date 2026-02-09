@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export default function ProductPreview() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const [isPlaying, setIsPlaying] = useState(false);
 
@@ -46,17 +47,23 @@ export default function ProductPreview() {
     <div
       ref={containerRef}
       id="product-demo"
-      className="relative mx-2 will-change-transform hero-preview rounded-2xl shadow-2xl overflow-hidden bg-gray-950 border border-white/10 aspect-[21/10] group cursor-pointer"
+      className="relative mx-2 will-change-transform hero-preview rounded-2xl shadow-2xl overflow-hidden bg-gray-950 border border-white/10 aspect-video group cursor-pointer"
       onClick={() => {
         setIsPlaying(true);
-        // playerRef.current?.play();
+        videoRef.current?.play();
       }}
     >
       <div className="absolute inset-0 z-0">
-        {/* Video Placeholder */}
-        <div className="w-full h-full flex items-center justify-center bg-gray-900 text-gray-400">
-          <p>The product video is currently unavailable.</p>
-        </div>
+        <video
+          ref={videoRef}
+          className="w-full h-full object-cover"
+          src="/saas.mp4"
+          width={1920}
+          height={1080}
+          loop
+          playsInline
+          controls={isPlaying}
+        />
       </div>
 
       {!isPlaying && (

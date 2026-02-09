@@ -1,74 +1,26 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  BiMouse,
-  BiMessageDetail,
-  BiEdit,
-  BiLayer,
-  BiFolder,
-  BiBarChart,
-} from "react-icons/bi";
+import { features } from "@/lib/lib";
 import { HiSparkles } from "react-icons/hi";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const features = [
-  {
-    icon: BiMouse,
-    title: "Smart Text Interaction",
-    description:
-      'Select any text to instantly copy, tag, or add notes. Hover to reveal the AI "Explain" button for instant understanding.',
-    gradient: "icon-gradient-1",
-    highlights: ["Copy & Tag", "Inline Notes", "Quick Actions"],
-  },
-  {
-    icon: BiMessageDetail,
-    title: "AI Study Assistant",
-    description:
-      "Get context-aware explanations from a side panel chatbot that understands your document and answers your questions.",
-    gradient: "icon-gradient-2",
-    highlights: ["Context-Aware", "Document Q&A", "Smart Explanations"],
-  },
-  {
-    icon: BiEdit,
-    title: "Notes & Tags System",
-    description:
-      "Create inline notes directly on highlights. Use a powerful side editor similar to Notion with rich formatting.",
-    gradient: "icon-gradient-3",
-    highlights: ["Inline Notes", "Rich Editor", "Tagged Highlights"],
-  },
-  {
-    icon: BiLayer,
-    title: "Quizzes & Flashcards",
-    description:
-      "AI automatically generates high-quality quizzes and flashcards from your documents for effective study sessions.",
-    gradient: "icon-gradient-4",
-    highlights: ["Auto-Generated", "Spaced Repetition", "Progress Tracking"],
-  },
-  {
-    icon: BiFolder,
-    title: "LMS & File Management",
-    description:
-      "Organize your documents with a clean file explorer. Import directly from Google Classroom and other platforms.",
-    gradient: "icon-gradient-1",
-    highlights: ["File Explorer", "Google Classroom", "Smart Folders"],
-  },
-  {
-    icon: BiBarChart,
-    title: "Study Analytics",
-    description:
-      "Track your reading progress, study time, and comprehension. Get insights to optimize your learning strategy.",
-    gradient: "icon-gradient-2",
-    highlights: ["Progress Tracking", "Study Insights", "Performance Reports"],
-  },
-];
-
 export default function Features() {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const { currentTarget, clientX, clientY } = e;
+    const { left, top } = currentTarget.getBoundingClientRect();
+    const x = clientX - left;
+    const y = clientY - top;
+    currentTarget.style.setProperty("--mouse-x", `${x}px`);
+    currentTarget.style.setProperty("--mouse-y", `${y}px`);
+  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -88,6 +40,25 @@ export default function Features() {
           },
         },
       );
+
+      // Highlight text animation
+      cardsRef.current.forEach((card) => {
+        if (!card) return;
+        const highlights = card.querySelectorAll(".highlight-text");
+        if (highlights.length === 0) return;
+
+        gsap.to(highlights, {
+          backgroundSize: "100% 100%",
+          duration: 1,
+          ease: "power4.out",
+          stagger: 1,
+          scrollTrigger: {
+            trigger: card,
+            start: "top 50%",
+            toggleActions: "play reverse play reverse",
+          },
+        });
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -114,13 +85,12 @@ export default function Features() {
             Powerful Features
           </span>
           <h2 className="section-title">
-            Everything you need to{" "}
-            <span className="gradient-text-primary">study smarter</span>
+            Your all-in-one productivity suite for{" "}
+            <span className="gradient-text-primary">studying.</span>
           </h2>
           <p className="section-subtitle">
-            Vollio combines AI intelligence with intuitive design to transform
-            how you read, understand, and retain information from your
-            documents.
+            Stop switching apps. Vollio pairs an AI document viewer with a
+            modular note-taking system. Read smarter, capture instantly.
           </p>
         </div>
 
@@ -134,13 +104,23 @@ export default function Features() {
             return (
               <div
                 key={index}
-                className="group sticky top-32 bg-white/90 backdrop-blur-xl border border-gray-200 shadow-[0_-5px_30px_rgba(0,0,0,0.08),0_10px_30px_rgba(0,0,0,0.1)] rounded-[2.5rem] overflow-hidden transition-all duration-500"
+                ref={(el) => {
+                  cardsRef.current[index] = el;
+                }}
+                onMouseMove={handleMouseMove}
+                className="group sticky top-32 bg-white/90 backdrop-blur-xl border border-gray-200 shadow-[0_-5px_30px_rgba(0,0,0,0.08),0_10px_30px_rgba(0,0,0,0.1)] rounded-[2.5rem] overflow-hidden transition-all duration-500 flex flex-row items-center"
                 style={{
                   top: `calc(120px + ${index * 24}px)`,
                   minHeight: "700px",
                 }}
               >
-                <div className="grid md:grid-cols-2 gap-8 md:gap-12 h-full p-8 md:p-12 items-center">
+                <div
+                  className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  style={{
+                    background: `radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(59, 130, 246, 0.1), transparent 40%)`,
+                  }}
+                />
+                <div className="grid md:grid-cols-2 gap-8 md:gap-12 h-full p-8 md:p-12 items-center relative z-10">
                   {/* Text Content */}
                   <div
                     className={`flex flex-col items-start gap-6 ${!isEven ? "md:order-2" : ""}`}
@@ -155,36 +135,28 @@ export default function Features() {
                       <h3 className="text-3xl font-semibold text-gray-900 mb-4 tracking-tight">
                         {feature.title}
                       </h3>
-                      <p className="text-lg text-gray-600 leading-relaxed">
-                        {feature.description}
+                      <p className="text-lg text-gray-600 leading-relaxed min-h-[84px] transition-all duration-300">
+                        {feature.description.map((segment, i) => (
+                          <span
+                            key={i}
+                            className={
+                              segment.highlight
+                                ? "highlight-text bg-linear-to-r from-blue-200/60 to-blue-200/60 bg-no-repeat bg-left-bottom bg-[length:0%_100%] text-gray-900 px-0.5 rounded-sm transition-[background-size]"
+                                : ""
+                            }
+                          >
+                            {segment.text}
+                          </span>
+                        ))}
                       </p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {feature.highlights.map((highlight, i) => (
-                        <span
-                          key={i}
-                          className="px-4 py-1.5 text-sm font-medium rounded-full bg-gray-100/80 text-gray-700 border border-transparent group-hover:border-primary/20 group-hover:bg-primary/5 group-hover:text-primary transition-all duration-300"
-                        >
-                          {highlight}
-                        </span>
-                      ))}
                     </div>
                   </div>
 
-                  {/* Visual / Graphic Placeholder */}
+                  {/* Visual / Component */}
                   <div
-                    className={`relative w-full aspect-square md:aspect-auto md:h-full min-h-[300px] rounded-3xl overflow-hidden bg-gray-50 flex items-center justify-center p-8 ${!isEven ? "md:order-1" : ""}`}
+                    className={`relative w-full aspect-square md:aspect-auto md:h-full min-h-[300px] rounded-3xl overflow-hidden bg-gray-50 flex items-center justify-center ${!isEven ? "md:order-1" : ""}`}
                   >
-                    {/* Abstract decorative background */}
-                    <div
-                      className={`absolute inset-0 opacity-30 ${feature.gradient} blur-3xl`}
-                    />
-
-                    {/* Central Icon Illustration */}
-                    <div className="relative z-10 p-8 rounded-full bg-white shadow-2xl shadow-blue-900/5 group-hover:scale-110 transition-transform duration-500 ease-out">
-                      <Icon size={80} className="text-primary opacity-90" />
-                    </div>
+                    <feature.component gradient={feature.gradient} />
                   </div>
                 </div>
               </div>
