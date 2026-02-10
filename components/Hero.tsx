@@ -206,7 +206,7 @@ export default function Hero() {
           >
             <button
               className="group relative flex items-center gap-2 px-6 py-2.5 bg-black text-white rounded-full font-medium text-sm border border-transparent overflow-hidden hover:border-black hover:shadow-lg hover:shadow-black/10 cursor-pointer transition-all duration-300"
-              onClick={() => router.push("https://dashboard.vollio.xyz")}
+              onClick={() => router.push("https://app.vollio.xyz")}
             >
               {/* Sliding Background from Right */}
               <div className="absolute right-0 top-0 h-full w-0 bg-white transition-all duration-300 ease-out group-hover:w-full"></div>
