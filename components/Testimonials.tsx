@@ -108,7 +108,8 @@ export default function Testimonials() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-32 overflow-hidden bg-white/50"
+      id="testimonials"
+      className="testimonials relative py-32 overflow-hidden bg-white/50"
     >
       {/* Background */}
       <div className="absolute inset-0 bg-transparent" />

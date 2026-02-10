@@ -42,7 +42,7 @@ const icons = [
 export default function Stats() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-
+  const iconsLength = icons.length;
   useEffect(() => {
     // Ensure the element exists
     if (!trackRef.current || !sectionRef.current) return;
@@ -63,35 +63,26 @@ export default function Stats() {
           },
         },
       );
+      for (let i = 0; i <= iconsLength; i++) {
+        const delay = i * 0.3;
+        gsap.fromTo(
+          `#snake-icon-${i}`,
+          { y: 20 },
+          {
+            y: 0,
+            duration:1,
+            delay: delay,
+            ease: "power2.out",
+            scrollTrigger: { trigger: `#snake-icon-${i}`, start: "top 85%" },
+            yoyo: true,
+            repeat: -1,
+          },
+        );
+      }
 
       // 2. Vertical Snake/Wave Animation
       // Using a timeline to ensure it runs immediately and loops
       const tl = gsap.timeline({ repeat: -1, yoyo: true });
-
-      gsap.to(".snake-icon", {
-        y: 20,
-        duration: 2,
-        ease: "sine.inOut",
-        stagger: {
-          each: 0.15,
-          yoyo: true,
-          repeat: -1,
-          from: "start",
-        },
-      });
-
-      // Initial fade in
-      gsap.from(".snake-icon", {
-        opacity: 0,
-        y: 50,
-        duration: 1,
-        stagger: 0.05,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 85%",
-        },
-      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -106,29 +97,18 @@ export default function Stats() {
       <div className="relative w-full overflow-hidden">
         <div
           ref={trackRef}
-          className="flex items-center gap-16 md:gap-24 min-w-max px-10 pl-[10vw]"
+          className="flex items-center gap-16 py-4 md:gap-24 min-w-max px-10 pl-[10vw]"
         >
           {icons.map((Icon, index) => (
             <div
               key={index}
               className="snake-icon relative flex flex-col items-center justify-center p-4"
+              id={`snake-icon-${index}`}
             >
               <Icon
                 size={42}
                 className="text-gray-400 hover:text-primary transition-colors duration-300"
                 style={{ strokeWidth: 2 }} // Ensure brand icons aren't too thick if they support it, mostly affects SVG stroke
-              />
-            </div>
-          ))}
-          {/* Duplicate set for length */}
-          {icons.map((Icon, index) => (
-            <div
-              key={`dup-${index}`}
-              className="snake-icon relative flex flex-col items-center justify-center p-4 md:hidden"
-            >
-              <Icon
-                size={42}
-                className="text-gray-400 hover:text-primary transition-colors duration-300"
               />
             </div>
           ))}

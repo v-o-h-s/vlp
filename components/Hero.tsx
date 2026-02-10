@@ -95,7 +95,8 @@ export default function Hero() {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-screen pt-32 pb-20 overflow-hidden bg-background"
+      id="product"
+      className="product relative min-h-screen pt-32 pb-20 overflow-hidden bg-background"
     >
       <div className="absolute inset-0 z-0">
         <Hyperspeed

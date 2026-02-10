@@ -1,16 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  SiGoogleclassroom,
-  SiMoodle,
-  SiCanvas,
-  SiNotion,
-  SiSlack,
-} from "react-icons/si";
-import { FaGraduationCap, FaChalkboard } from "react-icons/fa";
+import { SiGoogleclassroom, SiMoodle, SiCanvas } from "react-icons/si";
+import { FaGraduationCap, FaChalkboard, FaGoogleDrive } from "react-icons/fa";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -99,19 +94,11 @@ export default function Integrations() {
       y: 40,
     },
     {
-      icon: SiNotion,
-      name: "Notion",
-      color: "text-gray-900",
-      bg: "bg-gray-100",
-      x: -120,
-      y: 140,
-    },
-    {
-      icon: SiSlack,
-      name: "Slack",
-      color: "text-purple-600",
-      bg: "bg-purple-50",
-      x: 120,
+      icon: FaGoogleDrive,
+      name: "Google Drive",
+      color: "text-blue-500",
+      bg: "bg-blue-50",
+      x: 0,
       y: 140,
     },
   ];
@@ -119,6 +106,7 @@ export default function Integrations() {
   return (
     <section
       ref={sectionRef}
+      id="integrations"
       className="relative py-24 bg-white overflow-hidden"
     >
       <div className="absolute inset-0 bg-gray-50/50" />
@@ -128,24 +116,22 @@ export default function Integrations() {
           {/* Left Column: Text Content */}
           <div className="text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
-              <FaGraduationCap /> Ecocystem
+              <FaGraduationCap /> Integrations
             </div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 leading-tight">
-              Seamlessly Syncs with Your{" "}
-              <span className="gradient-text-primary">Campus Tools</span>
+              Import Your Documents{" "}
+              <span className="gradient-text-primary">From Anywhere</span>
             </h2>
             <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-              Don't change how you work. Vollio integrates directly with the
-              platforms you use every day, ensuring your study materials are
-              always where you need them.
+              Connect Vollio with your favorite platforms to seamlessly import
+              lecture notes, PDFs, and study materials. Keep all your documents
+              in one powerful reading environment.
             </p>
 
             <ul className="space-y-4 mb-10">
               {[
-                "One-click import from Google Classroom",
-                "Auto-sync grades to Canvas & Blackboard",
-                "Export flashcards directly to Notion",
-                "Share study guides via Slack",
+                "Import assignments & materials from the LMS your university uses",
+                "Upload PDFs, documents, and lecture notes directly",
               ].map((item, i) => (
                 <li key={i} className="flex items-center gap-3">
                   <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 shrink-0">
@@ -168,9 +154,12 @@ export default function Integrations() {
               ))}
             </ul>
 
-            <button className="px-8 py-3 bg-white border border-gray-200 text-gray-900 font-semibold rounded-xl hover:bg-gray-50 transition-colors shadow-xs">
+            <Link
+              href="/integrations"
+              className="inline-block px-8 py-3 bg-white border border-gray-200 text-gray-900 font-semibold rounded-xl hover:bg-gray-50 transition-colors shadow-xs"
+            >
               View All Integrations
-            </button>
+            </Link>
           </div>
 
           {/* Right Column: Connection Graph */}
@@ -236,7 +225,7 @@ export default function Integrations() {
                 <div className="absolute inset-0 bg-indigo-500/10 blur-xl rounded-full" />
                 {/* Logo Image */}
                 <img
-                  src="/logo-icon.png"
+                  src="/logo.png"
                   alt="Vollio"
                   className="w-12 h-12 object-contain relative z-10"
                 />

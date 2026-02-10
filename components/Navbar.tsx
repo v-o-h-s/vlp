@@ -15,22 +15,25 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function Navbar() {
   const router = useRouter();
+  // mobile states
   const isMobile = useIsMobile();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  // desktop states
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [hoveredTab, setHoveredTab] = useState<string | null>(null);
-  const mobileRef = useRef<HTMLDivElement>(null);
   const desktopRef = useRef<HTMLElement>(null);
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
   const navLinksContainerRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<Map<string, HTMLAnchorElement>>(new Map());
 
   const navLinks = [
+    { name: "Product", href: "/#product", sectionId: "product" },
     { name: "Features", href: "/#features", sectionId: "features" },
     { name: "How It Works", href: "/#how-it-works", sectionId: "how-it-works" },
-    { name: "Students", href: "/#students", sectionId: "features" },
-    { name: "Integrations", href: "/#integrations", sectionId: "features" },
+    { name: "Integrations", href: "/#integrations", sectionId: "integrations" },
+    { name: "Testimonials", href: "/#testimonials", sectionId: "testimonials" },
     { name: "Pricing", href: "/#pricing", sectionId: "pricing" },
     { name: "FAQ", href: "/#faq", sectionId: "faq" },
     { name: "Developer", href: "/#developer", sectionId: "developer" },
@@ -53,7 +56,7 @@ export default function Navbar() {
 
       // Scroll-triggered glassmorphism effect
       gsap.to(nav, {
-        width: 1000,
+        width: 1100,
         borderRadius: 9999,
         backgroundColor: "rgba(255, 255, 255, 0.95)",
         backdropFilter: "blur(16px)",
@@ -91,7 +94,7 @@ export default function Navbar() {
   }, [isMobile]);
 
   // Scroll spy - detect active section using ScrollTrigger
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (isMobile) return;
 
     const sectionIds = navLinks.map((link) => link.sectionId);
@@ -113,8 +116,6 @@ export default function Navbar() {
           end: "bottom center",
           onEnter: () => setActiveSection(sectionId),
           onEnterBack: () => setActiveSection(sectionId),
-          onLeave: () => setActiveSection(null),
-          onLeaveBack: () => setActiveSection(null), // Clear when scrolling back past section
         });
 
         triggers.push(trigger);
