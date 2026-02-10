@@ -125,6 +125,37 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Performance Optimizations for GSAP Animations */
+.animation-container,
+section,
+.testimonial-track,
+.snake-icon,
+.hero-preview {
+  contain: layout style paint;
+  transform: translateZ(0);
+}
+
+.animated-element,
+[class*="gsap-"],
+.testimonial-track,
+.scroll-reveal {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Float animation for Stats section icons */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateZ(0);
+  }
+  50% {
+    transform: translateY(-10px) translateZ(0);
+  }
+}
+
 /* Leaner Typography */
 h1, h2, h3, h4, h5, h6 {
   font-weight: 500;

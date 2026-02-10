@@ -39,19 +39,20 @@ const icons = [
 export default function Stats() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const iconsLength = icons.length;
+  
   useEffect(() => {
     // Ensure the element exists
     if (!trackRef.current || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      // 1. Horizontal Scroll Movement (Right to Left)
+      // Horizontal Scroll Movement (Right to Left) - Keep this as it's scroll-triggered
       gsap.fromTo(
         trackRef.current,
         { x: "0%" },
         {
-          x: "-20%", // More subtle horizontal move
+          x: "-20%",
           ease: "none",
+          force3D: true,
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top bottom",
@@ -60,26 +61,6 @@ export default function Stats() {
           },
         },
       );
-      for (let i = 0; i <= iconsLength; i++) {
-        const delay = i * 0.3;
-        gsap.fromTo(
-          `#snake-icon-${i}`,
-          { y: 20 },
-          {
-            y: 0,
-            duration:1,
-            delay: delay,
-            ease: "power2.out",
-            scrollTrigger: { trigger: `#snake-icon-${i}`, start: "top 85%" },
-            yoyo: true,
-            repeat: -1,
-          },
-        );
-      }
-
-      // 2. Vertical Snake/Wave Animation
-      // Using a timeline to ensure it runs immediately and loops
-      const tl = gsap.timeline({ repeat: -1, yoyo: true });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -100,12 +81,15 @@ export default function Stats() {
             <div
               key={index}
               className="snake-icon relative flex flex-col items-center justify-center p-4"
-              id={`snake-icon-${index}`}
+              style={{
+                animation: `float 2s ease-in-out infinite`,
+                animationDelay: `${index * 0.1}s`,
+              }}
             >
               <Icon
                 size={42}
                 className="text-gray-400 hover:text-primary transition-colors duration-300"
-                style={{ strokeWidth: 2 }} // Ensure brand icons aren't too thick if they support it, mostly affects SVG stroke
+                style={{ strokeWidth: 2 }}
               />
             </div>
           ))}
