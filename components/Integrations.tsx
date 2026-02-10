@@ -2,12 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "@/lib/gsap";
 import { SiGoogleclassroom, SiMoodle, SiCanvas } from "react-icons/si";
 import { FaGraduationCap, FaChalkboard, FaGoogleDrive } from "react-icons/fa";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function Integrations() {
   const sectionRef = useRef<HTMLElement>(null);

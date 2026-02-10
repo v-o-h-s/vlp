@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "@/lib/gsap";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -22,8 +21,6 @@ import {
   FaArrowRight,
 } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi2";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface Integration {
   icon: React.ElementType;

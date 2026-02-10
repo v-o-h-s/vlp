@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "@/lib/gsap";
 import { FaStar, FaQuoteRight, FaUserGraduate } from "react-icons/fa";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const testimonials = [
   {

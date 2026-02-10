@@ -1,8 +1,7 @@
 "use client";
 
 import { useRef, useLayoutEffect, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "@/lib/gsap";
 
 export default function ProductPreview() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -10,10 +9,7 @@ export default function ProductPreview() {
 
   const [isPlaying, setIsPlaying] = useState(false);
 
-  // ... (useLayoutEffect remains the same)
   useLayoutEffect(() => {
-    // ... GSAP code
-    gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
       // Main Container Expansion Animation

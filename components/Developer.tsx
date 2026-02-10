@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "@/lib/gsap";
 import {
   FaGithub,
   FaTwitter,
@@ -10,8 +9,6 @@ import {
   FaEnvelope,
   FaCode,
 } from "react-icons/fa";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function Developer() {
   const sectionRef = useRef<HTMLElement>(null);

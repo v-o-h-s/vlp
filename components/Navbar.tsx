@@ -2,16 +2,12 @@
 
 import { useRef, useState, useEffect } from "react";
 import { useIsMobile } from "@/hooks/useIsMobile";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "@/lib/gsap";
 import { useLayoutEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import { useRouter } from "next/navigation";
-
-// Register ScrollTrigger plugin
-gsap.registerPlugin(ScrollTrigger);
 
 export default function Navbar() {
   const router = useRouter();

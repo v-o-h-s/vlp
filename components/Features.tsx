@@ -1,12 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "@/lib/gsap";
 import { features } from "@/lib/lib";
 import { HiSparkles } from "react-icons/hi";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function Features() {
   const sectionRef = useRef<HTMLElement>(null);

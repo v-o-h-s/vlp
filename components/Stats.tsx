@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "@/lib/gsap";
 import {
   PiBookOpenLight,
   PiBrainLight,
@@ -18,8 +17,6 @@ import {
   PiCodeLight,
 } from "react-icons/pi";
 import { SiOpenai, SiNotion, SiGoogleclassroom } from "react-icons/si";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const icons = [
   PiBookOpenLight,

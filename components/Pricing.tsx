@@ -1,13 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "@/lib/gsap";
 import { IoTicket, IoSparkles } from "react-icons/io5";
 import { FaCheck } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const plans = [
   {

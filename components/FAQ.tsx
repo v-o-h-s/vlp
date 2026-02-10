@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "@/lib/gsap";
 import { IoChevronDown, IoHelpCircle } from "react-icons/io5";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const faqs = [
   {

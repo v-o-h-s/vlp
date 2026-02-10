@@ -1,13 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "@/lib/gsap";
 import { FaTwitter, FaLinkedin, FaGithub, FaInstagram } from "react-icons/fa";
 import { IoMail, IoLocationSharp } from "react-icons/io5";
 import Link from "next/link";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const footerLinks = {
   Product: [

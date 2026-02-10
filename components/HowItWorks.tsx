@@ -1,12 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "@/lib/gsap";
 import { HiSparkles } from "react-icons/hi";
 import { steps } from "@/lib/lib";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function HowItWorks() {
   const [activeStep, setActiveStep] = useState(0);

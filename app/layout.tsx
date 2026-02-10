@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Outfit, Fraunces } from "next/font/google";
 import "./globals.css";
+import "../lib/gsap";
 import SmoothScroll from "../components/SmoothScroll";
 
 const outfit = Outfit({
