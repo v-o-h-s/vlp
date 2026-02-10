@@ -5,16 +5,16 @@
 
 :root {
   /* Platinum Light Theme Palette */
-  --bg-surface: #FFFFFF;       /* Platinum */
-  --bg-card: #FFFFFF;          /* Pure White cards */
-  --bg-highlight: #F1F3F4;     /* Google-style hover gray */
+  --bg-surface: #ffffff; /* Platinum */
+  --bg-card: #ffffff; /* Pure White cards */
+  --bg-highlight: #f1f3f4; /* Google-style hover gray */
 
-  --text-primary: #202124;     /* Google standard dark gray/black */
-  --text-secondary: #5F6368;   /* Medium emphasis gray */
-  --text-muted: #80868B;       /* Light emphasis gray */
+  --text-primary: #202124; /* Google standard dark gray/black */
+  --text-secondary: #5f6368; /* Medium emphasis gray */
+  --text-muted: #80868b; /* Light emphasis gray */
 
-  --primary: #1a73e8;          /* Google Blue (Light Theme Primary) */
-  --primary-hover: #1765cc;    /* Darker Blue */
+  --primary: #1a73e8; /* Google Blue (Light Theme Primary) */
+  --primary-hover: #1765cc; /* Darker Blue */
   --primary-glow: rgba(26, 115, 232, 0.15);
 
   /* Removed Secondary - Everything now uses Primary */
@@ -117,7 +117,11 @@ html {
 body {
   background: var(--bg-surface);
   color: var(--text-primary);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-family:
+    var(--font-sans),
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-weight: 400;
   letter-spacing: -0.01em;
   overflow-x: hidden;
@@ -127,28 +131,25 @@ body {
 
 /* Performance Optimizations for GSAP Animations */
 .animation-container,
-section,
 .testimonial-track,
 .snake-icon,
 .hero-preview {
-  contain: layout style paint;
-  transform: translateZ(0);
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
 }
 
-.animated-element,
-[class*="gsap-"],
-.testimonial-track,
-.scroll-reveal {
+.how-it-works-card,
+.section-header,
+.feature-card,
+.animated-element {
   will-change: transform, opacity;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transform: translateZ(0);
-  -webkit-font-smoothing: antialiased;
 }
 
 /* Float animation for Stats section icons */
 @keyframes float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0) translateZ(0);
   }
   50% {
@@ -157,7 +158,12 @@ section,
 }
 
 /* Leaner Typography */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-weight: 500;
   letter-spacing: -0.02em;
 }
@@ -167,11 +173,15 @@ h1 {
   letter-spacing: -0.03em;
 }
 
-p, span, a, li {
+p,
+span,
+a,
+li {
   font-weight: 400;
 }
 
-strong, b {
+strong,
+b {
   font-weight: 600;
 }
 
@@ -181,19 +191,16 @@ strong, b {
 }
 
 ::-webkit-scrollbar-track {
-  background: #E8F0FE;
-
+  background: #e8f0fe;
 }
 
 ::-webkit-scrollbar-thumb {
   background: #1a73e8;
   border-radius: 114px;
-
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #1557b0;
-
 }
 
 /* Glass Panel Effect - Light Theme */
@@ -231,14 +238,19 @@ strong, b {
 
 /* Animated Background - Platinum Sheen */
 .animated-gradient-bg {
-  background: linear-gradient(-45deg, #E5E4E2, #F1F3F4, #FFFFFF, #E5E4E2);
+  background: linear-gradient(-45deg, #e5e4e2, #f1f3f4, #ffffff, #e5e4e2);
   background-size: 400% 400%;
   animation: gradientShift 15s ease infinite;
 }
 
 @keyframes gradientShift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 /* Gradient Orbs - Soft & Subtle Blue */
@@ -263,29 +275,45 @@ strong, b {
 .gradient-orb-2 {
   width: 500px;
   height: 500px;
-  background: #8AB4F8;
+  background: #8ab4f8;
   bottom: -100px;
   left: -150px;
   animation: float2 25s ease-in-out infinite;
 }
 
 @keyframes float1 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  25% { transform: translate(-50px, 50px) scale(1.1); }
-  50% { transform: translate(-30px, -30px) scale(0.95); }
-  75% { transform: translate(40px, 20px) scale(1.05); }
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(-50px, 50px) scale(1.1);
+  }
+  50% {
+    transform: translate(-30px, -30px) scale(0.95);
+  }
+  75% {
+    transform: translate(40px, 20px) scale(1.05);
+  }
 }
 
 @keyframes float2 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(60px, -40px) scale(1.1); }
-  66% { transform: translate(-20px, 30px) scale(0.9); }
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(60px, -40px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 30px) scale(0.9);
+  }
 }
 
 /* Button Styles - Google Primary Blue Pill */
 .btn-primary {
   background: var(--primary);
-  color: #FFFFFF;
+  color: #ffffff;
   padding: 10px 24px;
   border-radius: 9999px;
   font-weight: 500;
@@ -293,42 +321,48 @@ strong, b {
   border: none;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 1px 2px rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+  box-shadow:
+    0 1px 2px rgba(60, 64, 67, 0.3),
+    0 1px 3px 1px rgba(60, 64, 67, 0.15);
 }
 
 .btn-primary:hover {
   background: var(--primary-hover);
-  box-shadow: 0 1px 3px 1px rgba(60,64,67,0.2), 0 2px 8px 4px rgba(60,64,67,0.1);
+  box-shadow:
+    0 1px 3px 1px rgba(60, 64, 67, 0.2),
+    0 2px 8px 4px rgba(60, 64, 67, 0.1);
 }
 
 .btn-secondary {
-  background: #FFFFFF;
+  background: #ffffff;
   color: var(--primary);
   padding: 10px 24px;
   border-radius: 9999px;
   font-weight: 500;
   font-size: 14px;
-  border: 1px solid #DADCE0;
+  border: 1px solid #dadce0;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn-secondary:hover {
-  background: #F8F9FA;
-  border-color: #D2E3FC;
+  background: #f8f9fa;
+  border-color: #d2e3fc;
 }
 
 /* Feature Card - Clean White */
 .feature-card {
   background: var(--bg-card);
-  border: 1px solid #DADCE0;
+  border: 1px solid #dadce0;
   border-radius: 16px;
   padding: 32px;
   transition: all 0.3s ease;
 }
 
 .feature-card:hover {
-  box-shadow: 0 1px 2px 0 rgba(60,64,67,0.30), 0 1px 3px 1px rgba(60,64,67,0.15);
+  box-shadow:
+    0 1px 2px 0 rgba(60, 64, 67, 0.3),
+    0 1px 3px 1px rgba(60, 64, 67, 0.15);
   border-color: transparent;
 }
 
@@ -341,13 +375,16 @@ strong, b {
   align-items: center;
   justify-content: center;
   margin-bottom: 24px;
-  background: #E8F0FE;
+  background: #e8f0fe;
   color: var(--primary);
 }
 
 /* All icons now use the same primary blue background/tint */
-.icon-gradient-1, .icon-gradient-2, .icon-gradient-3, .icon-gradient-4 {
-  background: #E8F0FE;
+.icon-gradient-1,
+.icon-gradient-2,
+.icon-gradient-3,
+.icon-gradient-4 {
+  background: #e8f0fe;
 }
 
 /* Section Headers */
@@ -361,7 +398,7 @@ strong, b {
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
-  background: #E8F0FE;
+  background: #e8f0fe;
   border-radius: 100px;
   font-size: 12px;
   font-weight: 500;
@@ -390,9 +427,9 @@ strong, b {
 
 /* Grid Pattern Background - Extremely Subtle */
 .grid-pattern {
-  background-image: 
-    linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 

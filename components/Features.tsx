@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { gsap } from "@/lib/gsap";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { gsap,ScrollTrigger } from "@/lib/gsap";
 import { features } from "@/lib/lib";
 import { HiSparkles } from "react-icons/hi";
 
@@ -19,11 +19,11 @@ export default function Features() {
     currentTarget.style.setProperty("--mouse-y", `${y}px`);
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       // Header animation
       gsap.fromTo(
-        headerRef.current,
+        ".section-header",
         { y: 60, opacity: 0 },
         {
           y: 0,
@@ -32,7 +32,7 @@ export default function Features() {
           ease: "power3.out",
           force3D: true,
           scrollTrigger: {
-            trigger: headerRef.current,
+            trigger: ".section-header",
             start: "top 85%",
             toggleActions: "play none none reverse",
           },
@@ -59,7 +59,15 @@ export default function Features() {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    // Force a refresh after a small delay
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 100);
+
+    return () => {
+      ctx.revert();
+      clearTimeout(timer);
+    };
   }, []);
 
   return (

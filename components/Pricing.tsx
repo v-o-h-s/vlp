@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { gsap } from "@/lib/gsap";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { IoTicket, IoSparkles } from "react-icons/io5";
 import { FaCheck } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi";
@@ -14,13 +14,12 @@ const plans = [
     price: "$0",
     period: "forever",
     features: [
-      "5 document uploads",
-      "Basic AI explanations",
-      "Standard highlights & notes",
-      "10 flashcards per document",
-      "Community support",
+      "3 Documents included",
+      "3 AI-Generated quizzes",
+      "3 Smart flashcard sets",
+      "Standard AI assistance",
     ],
-    cta: "Get Started/Free",
+    cta: "Get Started for Free",
     highlighted: false,
     color: "gray",
     accent: "text-gray-900",
@@ -32,13 +31,12 @@ const plans = [
     price: "$7",
     period: "per month",
     features: [
-      "Unlimited documents",
-      "Advanced AI explanations",
-      "Unlimited highlights & notes",
-      "Unlimited flashcards & quizzes",
-      "Google Classroom integration",
-      "Priority support",
-      "Study analytics dashboard",
+      "Unlimited document library",
+      "Unlimited AI explanations",
+      "Latest AI model access",
+      "Unlimited quizzes & flashcards",
+      "Full LMS integrations",
+      "Priority 24/7 support",
     ],
     cta: "Start Pro Trial",
     highlighted: true,
@@ -55,11 +53,11 @@ export default function Pricing() {
     "monthly",
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       // Header animation
       gsap.fromTo(
-        headerRef.current,
+        ".section-header",
         { y: 60, opacity: 0 },
         {
           y: 0,
@@ -68,7 +66,7 @@ export default function Pricing() {
           ease: "power3.out",
           force3D: true,
           scrollTrigger: {
-            trigger: headerRef.current,
+            trigger: ".section-header",
             start: "top 85%",
             toggleActions: "play none none reverse",
           },
@@ -94,7 +92,15 @@ export default function Pricing() {
       );
     }, sectionRef);
 
-    return () => ctx.revert();
+    // Force a refresh after mount
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 100);
+
+    return () => {
+      ctx.revert();
+      clearTimeout(timer);
+    };
   }, []);
 
   return (
@@ -166,7 +172,7 @@ export default function Pricing() {
             const Icon = plan.icon;
             const displayPrice =
               billingCycle === "yearly" && plan.price !== "$0"
-                ? `$${Math.round(parseInt(plan.price.slice(1)) * 0.8)}`
+                ? `$5`
                 : plan.price;
 
             const isPro = plan.highlighted;

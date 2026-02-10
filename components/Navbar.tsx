@@ -62,7 +62,7 @@ export default function Navbar() {
         borderWidth: 1,
         duration: 0.3,
         ease: "power2.out",
-          force3D: true,
+        force3D: true,
         scrollTrigger: {
           start: "top -80",
           toggleActions: "play none none reverse",
@@ -78,7 +78,7 @@ export default function Navbar() {
             backgroundColor: "rgba(243, 244, 246, 0.8)", // bg-gray-100/80
             duration: 0.3,
             ease: "power2.out",
-          force3D: true,
+            force3D: true,
             scrollTrigger: {
               start: "top -80",
               toggleActions: "play none none reverse",
@@ -119,6 +119,9 @@ export default function Navbar() {
         triggers.push(trigger);
       });
 
+      // Refresh after triggers are created
+      ScrollTrigger.refresh();
+
       return () => {
         triggers.forEach((trigger) => trigger.kill());
       };
@@ -153,14 +156,14 @@ export default function Navbar() {
         opacity: 1,
         duration: 0.3,
         ease: "power2.out",
-          force3D: true,
+        force3D: true,
       });
     } else {
       gsap.to(indicator, {
         opacity: 0,
         duration: 0.2,
         ease: "power2.out",
-          force3D: true,
+        force3D: true,
       });
     }
   }, [activeSection, hoveredTab, isMobile]);
@@ -194,11 +197,7 @@ export default function Navbar() {
           </Link>
 
           <div className="flex items-center gap-2">
-            <button
-              className="btn-primary text-xs px-4 py-1.5"
-              
-            >
-            </button>
+            <button className="btn-primary text-xs px-4 py-1.5"></button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-full hover:bg-gray-100 transition-colors"

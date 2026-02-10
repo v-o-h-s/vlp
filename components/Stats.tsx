@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/gsap";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { gsap,ScrollTrigger } from "@/lib/gsap";
 import {
   PiBookOpenLight,
   PiBrainLight,
@@ -39,8 +39,8 @@ const icons = [
 export default function Stats() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  
-  useEffect(() => {
+
+  useLayoutEffect(() => {
     // Ensure the element exists
     if (!trackRef.current || !sectionRef.current) return;
 
@@ -63,7 +63,15 @@ export default function Stats() {
       );
     }, sectionRef);
 
-    return () => ctx.revert();
+    // Force a refresh after a small delay
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 100);
+
+    return () => {
+      ctx.revert();
+      clearTimeout(timer);
+    };
   }, []);
 
   return (

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { gsap } from "@/lib/gsap";
 import { FaPlay, FaArrowRight } from "react-icons/fa";
 import AiBadgeAnimation from "./AiBadgeAnimation";
 import { useRouter } from "next/navigation";
@@ -13,13 +13,12 @@ export default function Hero() {
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const subtextRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
-  const previewRef = useRef<HTMLDivElement>(null);  
+  const previewRef = useRef<HTMLDivElement>(null);
   const badgeRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       // Main Entrance Timeline
-
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.fromTo(
         headlineRef.current,
@@ -70,22 +69,18 @@ export default function Hero() {
 
       // Rotating Text Timeline (Infinite Loop)
       const rotateTl = gsap.timeline({ repeat: -1 });
-
-      // Initial delay to let entrance finish
       rotateTl.delay(2.5);
 
       const steps = [25, 50, 75];
-
       steps.forEach((stepPercent) => {
         rotateTl.to(".rotating-text-track", {
           y: `-${stepPercent}%`,
           duration: 0.6,
           ease: "power2.inOut",
-          delay: 2, // Wait time before moving to next
+          delay: 2,
         });
       });
 
-      // Reset to 0 instantly after the last move (which shows the clone)
       rotateTl.set(".rotating-text-track", { y: "0%" });
     }, heroRef);
 
