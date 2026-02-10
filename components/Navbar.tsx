@@ -62,6 +62,7 @@ export default function Navbar() {
         borderWidth: 1,
         duration: 0.3,
         ease: "power2.out",
+          force3D: true,
         scrollTrigger: {
           start: "top -80",
           toggleActions: "play none none reverse",
@@ -77,6 +78,7 @@ export default function Navbar() {
             backgroundColor: "rgba(243, 244, 246, 0.8)", // bg-gray-100/80
             duration: 0.3,
             ease: "power2.out",
+          force3D: true,
             scrollTrigger: {
               start: "top -80",
               toggleActions: "play none none reverse",
@@ -151,12 +153,14 @@ export default function Navbar() {
         opacity: 1,
         duration: 0.3,
         ease: "power2.out",
+          force3D: true,
       });
     } else {
       gsap.to(indicator, {
         opacity: 0,
         duration: 0.2,
         ease: "power2.out",
+          force3D: true,
       });
     }
   }, [activeSection, hoveredTab, isMobile]);

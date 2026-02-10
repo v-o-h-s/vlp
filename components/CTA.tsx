@@ -20,6 +20,7 @@ export default function CTA() {
           scale: 1,
           duration: 0.8,
           ease: "power3.out",
+          force3D: true,
           scrollTrigger: {
             trigger: contentRef.current,
             start: "top 85%",

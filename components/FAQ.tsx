@@ -64,6 +64,7 @@ export default function FAQ() {
           opacity: 1,
           duration: 0.8,
           ease: "power3.out",
+          force3D: true,
           scrollTrigger: {
             trigger: headerRef.current,
             start: "top 85%",

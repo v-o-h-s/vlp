@@ -25,6 +25,7 @@ export default function Developer() {
           opacity: 1,
           duration: 0.8,
           ease: "power3.out",
+          force3D: true,
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top 80%",

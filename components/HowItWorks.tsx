@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { HiSparkles } from "react-icons/hi";
 import { steps } from "@/lib/lib";
@@ -9,19 +9,20 @@ export default function HowItWorks() {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       // Header animation
       gsap.fromTo(
-        headerRef.current,
+        ".section-header",
         { y: 60, opacity: 0 },
         {
           y: 0,
           opacity: 1,
           duration: 0.8,
           ease: "power3.out",
+          force3D: true,
           scrollTrigger: {
-            trigger: headerRef.current,
+            trigger: ".section-header",
             start: "top 85%",
             toggleActions: "play none none reverse",
           },
@@ -48,6 +49,7 @@ export default function HowItWorks() {
             opacity: 1,
             duration: 0.6,
             ease: "power2.out",
+            force3D: true,
             scrollTrigger: {
               trigger: card,
               start: "top 90%",
@@ -57,7 +59,15 @@ export default function HowItWorks() {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    // Force a refresh after a small delay to handle layout shifts
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 100);
+
+    return () => {
+      ctx.revert();
+      clearTimeout(timer);
+    };
   }, []);
 
   const scrollToStep = (index: number) => {

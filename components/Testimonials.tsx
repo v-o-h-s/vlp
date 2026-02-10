@@ -72,6 +72,7 @@ export default function Testimonials() {
           opacity: 1,
           duration: 0.8,
           ease: "power3.out",
+          force3D: true,
           scrollTrigger: {
             trigger: headerRef.current,
             start: "top 85%",
@@ -81,20 +82,22 @@ export default function Testimonials() {
       );
 
       // Row 1 (Leftward)
-      gsap.set(track1Ref.current, { xPercent: 0 });
+      gsap.set(track1Ref.current, { xPercent: 0, force3D: true });
       gsap.to(track1Ref.current, {
         xPercent: -50,
         ease: "none",
         duration: 30,
+        force3D: true,
         repeat: -1,
       });
 
       // Row 2 (Rightward)
-      gsap.set(track2Ref.current, { xPercent: -50 });
+      gsap.set(track2Ref.current, { xPercent: -50, force3D: true });
       gsap.to(track2Ref.current, {
         xPercent: 0,
         ease: "none",
         duration: 35, // Slightly different speed for organic feel
+        force3D: true,
         repeat: -1,
       });
     }, sectionRef);
@@ -142,6 +145,7 @@ export default function Testimonials() {
         <div
           ref={track1Ref}
           className="flex gap-8 w-max testimonial-track pl-8"
+          style={{ willChange: "transform" }}
         >
           {/* First set of items */}
           {testimonials.map((testimonial, index) => (
@@ -157,6 +161,7 @@ export default function Testimonials() {
         <div
           ref={track2Ref}
           className="flex gap-8 w-max testimonial-track pl-8"
+          style={{ willChange: "transform" }}
           // Start from somewhat offset position visually if needed, but animation handles xPercent
         >
           {/* First set of items */}

@@ -16,6 +16,7 @@ export default function AiBadgeAnimation() {
         rotation: 15,
         duration: 1.5,
         ease: "sine.inOut",
+          force3D: true,
       });
 
       gsap.to(".ai-sparkle-sub", {

@@ -20,6 +20,7 @@ export default function Integrations() {
           strokeDashoffset: 0,
           duration: 2,
           ease: "power2.inOut",
+          force3D: true,
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top 60%",
@@ -51,6 +52,7 @@ export default function Integrations() {
         repeat: -1,
         duration: 3,
         ease: "linear",
+          force3D: true,
       });
     }, sectionRef);
 
