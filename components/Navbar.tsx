@@ -196,11 +196,8 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <button
               className="btn-primary text-xs px-4 py-1.5"
-              onClick={() =>
-                router.push(process.env.NEXT_PUBLIC_DASHBOARD_URL!)
-              }
+              
             >
-              Sign In
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -321,7 +318,7 @@ export default function Navbar() {
       {/* CTA Button */}
       <button
         className="btn-primary py-2 text-sm px-6"
-        onClick={() => router.push(process.env.NEXT_PUBLIC_DASHBOARD_URL!)}
+        onClick={() => router.push("https://app.vollio.xyz")}
       >
         Sign in
       </button>

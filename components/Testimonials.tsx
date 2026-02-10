@@ -9,51 +9,51 @@ gsap.registerPlugin(ScrollTrigger);
 
 const testimonials = [
   {
-    name: "Sarah Chen",
-    role: "Medical Student, Stanford",
-    avatar: "SC",
+    name: "Khaled Zaabat",
+    role: "AI Student, University of ENSIA",
+    avatar: "KZ",
     rating: 5,
     text: "Vollio completely changed how I study for exams. The AI explanations save me hours of Googling concepts, and the auto-generated flashcards are incredibly accurate.",
     gradient: "from-primary to-pink-600",
   },
   {
-    name: "Marcus Johnson",
-    role: "Law Student, NYU",
+    name: "",
+    role: "",
     avatar: "MJ",
     rating: 5,
-    text: "I process hundreds of pages of case law every week. The smart highlighting and note system keeps everything organized. It's like having a research assistant.",
+    text: "",
     gradient: "from-secondary to-purple-600",
   },
   {
-    name: "Emily Rodriguez",
-    role: "Engineering Student, MIT",
+    name: "",
+    role: "",
     avatar: "ER",
     rating: 5,
-    text: "The quiz generation feature is genius. I upload my lecture notes and have a comprehensive study quiz ready in seconds. My grades have improved significantly.",
+    text: "",
     gradient: "from-cyan-400 to-blue-500",
   },
   {
-    name: "David Kim",
-    role: "PhD Candidate, Berkeley",
+    name: "",
+    role: "",
     avatar: "DK",
     rating: 5,
-    text: "Managing research papers used to be a nightmare. Vollio's tagging and folder system, combined with the AI chat, makes literature review so much faster.",
+    text: "",
     gradient: "from-purple-500 to-indigo-600",
   },
   {
-    name: "Aisha Patel",
-    role: "Business Student, Wharton",
+    name: "",
+    role: "",
     avatar: "AP",
     rating: 5,
-    text: "I was skeptical about another study app, but Vollio delivers. The interface is beautiful, and features like instant explanations feel like magic.",
+    text: "",
     gradient: "from-primary to-cyan-400",
   },
   {
-    name: "James Wilson",
-    role: "Pre-Med Student, Duke",
+    name: "",
+    role: "",
     avatar: "JW",
     rating: 5,
-    text: "Studying for the MCAT with Vollio has been a game-changer. The spaced repetition flashcards and contextual AI help me retain information better than ever.",
+    text: "",
     gradient: "from-secondary to-pink-500",
   },
 ];
@@ -123,12 +123,10 @@ export default function Testimonials() {
             Student Reviews
           </span>
           <h2 className="section-title">
-            Loved by <span className="gradient-text-primary">10,000+</span>{" "}
-            students
+            Loved by <span className="gradient-text-primary">students</span>
           </h2>
           <p className="section-subtitle mx-auto">
-            See what students from top universities are saying about their
-            Vollio experience.
+            See what users are saying about their Vollio experience.
           </p>
         </div>
       </div>
@@ -147,20 +145,6 @@ export default function Testimonials() {
         <div
           ref={track1Ref}
           className="flex gap-8 w-max testimonial-track pl-8"
-          onMouseEnter={() =>
-            gsap.to(track1Ref.current, {
-              timeScale: 0.5,
-              duration: 0.5,
-              overwrite: true,
-            })
-          }
-          onMouseLeave={() =>
-            gsap.to(track1Ref.current, {
-              timeScale: 1,
-              duration: 0.5,
-              overwrite: true,
-            })
-          }
         >
           {/* First set of items */}
           {testimonials.map((testimonial, index) => (
@@ -177,20 +161,6 @@ export default function Testimonials() {
           ref={track2Ref}
           className="flex gap-8 w-max testimonial-track pl-8"
           // Start from somewhat offset position visually if needed, but animation handles xPercent
-          onMouseEnter={() =>
-            gsap.to(track2Ref.current, {
-              timeScale: 0.5,
-              duration: 0.5,
-              overwrite: true,
-            })
-          }
-          onMouseLeave={() =>
-            gsap.to(track2Ref.current, {
-              timeScale: 1,
-              duration: 0.5,
-              overwrite: true,
-            })
-          }
         >
           {/* First set of items */}
           {testimonials.map((testimonial, index) => (
