@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Outfit, Fraunces } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "../lib/gsap";
 import SmoothScroll from "../components/SmoothScroll";
@@ -37,6 +38,7 @@ export default function RootLayout({
         className={`${GeistSans.variable} ${GeistMono.variable} ${outfit.variable} ${fraunces.variable} font-sans antialiased bg-[#E5E4E2] text-[#202124]`}
       >
         <SmoothScroll>{children}</SmoothScroll>
+        <Analytics />
       </body>
     </html>
   );
