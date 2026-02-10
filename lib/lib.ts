@@ -2,9 +2,12 @@ import {
   BiFolder,
   BiMessageDetail,
   BiHighlight,
+  BiSupport,
+  BiCloudUpload,
   BiLayer,
-  BiBarChart,
+  BiBulb,
 } from "react-icons/bi";
+import { TbCards, TbSchool } from "react-icons/tb";
 import { HiSparkles } from "react-icons/hi";
 import DashboardFeature from "@/components/feature-cards/DashboardFeature";
 import DocumentViewerFeature from "@/components/feature-cards/DocumentViewerFeature";
@@ -12,6 +15,10 @@ import HighlightingFeature from "@/components/feature-cards/HighlightingFeature"
 import QuizFeature from "@/components/feature-cards/QuizFeature";
 import LMSFeature from "@/components/feature-cards/LMSFeature";
 import UpdatesFeature from "@/components/feature-cards/UpdatesFeature";
+import UploadStep from "@/components/step-cards/UploadStep";
+import HighlightStep from "@/components/step-cards/HighlightStep";
+import SummarizeStep from "@/components/step-cards/SummarizeStep";
+import RecallStep from "@/components/step-cards/RecallStep";
 
 export const features = [
   {
@@ -75,7 +82,7 @@ export const features = [
     component: HighlightingFeature,
   },
   {
-    icon: BiLayer,
+    icon: TbCards,
     title: "Quizzes & Flashcards",
     description: [
       {
@@ -95,7 +102,7 @@ export const features = [
     component: QuizFeature,
   },
   {
-    icon: HiSparkles,
+    icon: TbSchool,
     title: "LMS Integrations",
     description: [
       {
@@ -115,7 +122,7 @@ export const features = [
     component: LMSFeature,
   },
   {
-    icon: BiBarChart,
+    icon: BiSupport,
     title: "Continuous Updates & Support",
     description: [
       {
@@ -129,5 +136,64 @@ export const features = [
     ],
     gradient: "icon-gradient-2",
     component: UpdatesFeature,
+  },
+];
+
+export const steps = [
+  {
+    id: "upload-import",
+    step: "01",
+    icon: BiCloudUpload,
+    navTitle: "Upload || Import",
+    title: "Upload Your Document",
+    description:
+      "Drag and drop files from your machine, or let Vollio auto-sync directly from your LMS—Google Classroom, Moodle, Canvas—so your library is always up to date without lifting a finger.",
+    color: "text-indigo-600",
+    bg: "bg-gray-50",
+    border: "border-indigo-600",
+    shadow: "shadow-gray-200",
+    component: UploadStep,
+  },
+  {
+    id: "highlight",
+    step: "02",
+    icon: BiHighlight,
+    navTitle: "Highlight",
+    title: "Highlight & Interact",
+    description:
+      "Select any text and a smart toolbar appears instantly. Highlight key passages, tag important concepts, send text directly to your AI assistant for instant explanations, or jot down notes—all without leaving the page.",
+    color: "text-indigo-600",
+    bg: "bg-gray-50",
+    border: "border-indigo-600",
+    shadow: "shadow-gray-200",
+    component: HighlightStep,
+  },
+  {
+    id: "summarize",
+    step: "03",
+    icon: BiLayer,
+    navTitle: "Summarize",
+    title: "AI-Powered Summaries",
+    description:
+      "Transform dense 50-page chapters into structured, digestible summaries with a single click. Vollio's AI extracts core arguments, key formulas, and important definitions—saving you hours of manual note-taking.",
+    color: "text-indigo-600",
+    bg: "bg-gray-50",
+    border: "border-indigo-600",
+    shadow: "shadow-gray-200",
+    component: SummarizeStep,
+  },
+  {
+    id: "test-recall",
+    step: "04",
+    icon: BiBulb,
+    navTitle: "Test & Recall",
+    title: "Active Recall & Mastery",
+    description:
+      "Lock in what you've learned. Vollio auto-generates quizzes and flashcards tailored to your material, uses spaced repetition to strengthen weak areas, and tracks your mastery progress over time.",
+    color: "text-indigo-600",
+    bg: "bg-gray-50",
+    border: "border-indigo-600",
+    shadow: "shadow-gray-200",
+    component: RecallStep,
   },
 ];

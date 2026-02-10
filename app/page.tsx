@@ -25,8 +25,8 @@ export default function Home() {
       <Testimonials />
       <Pricing />
       <FAQ />
-      <CTA />
       <Developer />
+      <CTA />
       <Footer />
     </main>
   );

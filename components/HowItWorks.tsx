@@ -3,65 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { BiCloudUpload, BiHighlight, BiBulb, BiLayer } from "react-icons/bi";
 import { HiSparkles } from "react-icons/hi";
+import { steps } from "@/lib/lib";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const steps = [
-  {
-    id: "upload",
-    step: "01",
-    icon: BiCloudUpload,
-    navTitle: "Upload",
-    title: "Upload Your Document",
-    description:
-      "Drag and drop PDFs, docs, or lecture slides. Vollio instantly processes them, ready for deep analysis.",
-    color: "text-indigo-600",
-    bg: "bg-gray-50",
-    border: "border-indigo-600",
-    shadow: "shadow-gray-200",
-  },
-  {
-    id: "open",
-    step: "02",
-    icon: BiLayer,
-    navTitle: "Open",
-    title: "Open in Viewer",
-    description:
-      "Your file opens in our distraction-free reader. Clean, fast, and optimized for focus.",
-    color: "text-indigo-600",
-    bg: "bg-gray-50",
-    border: "border-indigo-600",
-    shadow: "shadow-gray-200",
-  },
-  {
-    id: "highlight",
-    step: "03",
-    icon: BiHighlight,
-    navTitle: "Highlight",
-    title: "Highlight Text",
-    description:
-      "Select any text you simply want to remember or don't understand. Highlights are synced and searchable.",
-    color: "text-indigo-600",
-    bg: "bg-gray-50",
-    border: "border-indigo-600",
-    shadow: "shadow-gray-200",
-  },
-  {
-    id: "explain",
-    step: "04",
-    icon: BiBulb,
-    navTitle: "Explain",
-    title: "Explain with AI",
-    description:
-      "Stuck? Click 'Explain' on your selection. Our AI breaks down complex concepts into simple terms instantly.",
-    color: "text-indigo-600",
-    bg: "bg-gray-50",
-    border: "border-indigo-600",
-    shadow: "shadow-gray-200",
-  },
-];
 
 export default function HowItWorks() {
   const [activeStep, setActiveStep] = useState(0);
@@ -132,7 +77,7 @@ export default function HowItWorks() {
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="relative py-32 bg-white" // Removed global overflow-hidden so sticky works
+      className="how-it-works relative py-32 bg-white" // Removed global overflow-hidden so sticky works
     >
       {/* Background Container - Handles Overflow */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -168,41 +113,44 @@ export default function HowItWorks() {
                   <div
                     key={i}
                     onClick={() => scrollToStep(i)}
-                    className={`group cursor-pointer p-6 rounded-2xl border-l-[6px] transition-all duration-300 ease-out ${
-                      isActive
-                        ? `bg-white ${s.border} shadow-xl shadow-gray-100 scale-105 z-10`
-                        : "border-transparent opacity-60 hover:opacity-100 hover:bg-gray-50 hover:pl-7"
-                    }`}
+                    className={`group cursor-pointer p-6 rounded-2xl border-l-[6px] transition-all duration-300 ease-out  
+                          
+                      ${
+                        isActive
+                          ? ` ${s.border} shadow-xl  shadow-gray-100 scale-105 z-10 
+                            bg-linear-to-r from-indigo-600 to-indigo-600
+                            bg-no-repeat bg-[position:0_100%] bg-[length:0%_100%]
+                            transition-all duration-500 hover:bg-[length:100%_100%] 
+                          `
+                          : "border-transparent opacity-60 hover:opacity-100 hover:bg-gray-50 hover:pl-7"
+                      }`}
                   >
-                    <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center justify-between mb-2 ">
                       <div className="flex items-center gap-3">
                         <span
                           className={`flex items-center justify-center w-8 h-8 rounded-full text-xs font-bold ${
                             isActive
                               ? `${s.bg} ${s.color}`
-                              : "bg-gray-100 text-gray-500"
+                              : "bg-gray-100 text-gray-500 "
                           }`}
                         >
                           {s.step}
                         </span>
                         <h3
                           className={`text-xl font-bold transition-colors ${
-                            isActive ? "text-gray-900" : "text-gray-500"
+                            isActive
+                              ? "text-gray-900 group-hover:text-white"
+                              : "text-gray-500"
                           }`}
                         >
                           {s.navTitle}
                         </h3>
                       </div>
-                      {isActive && <HiSparkles className={s.color} />}
-                    </div>
-
-                    {/* Expandable description for active step only */}
-                    <div
-                      className={`overflow-hidden transition-all duration-300 ${isActive ? "max-h-20 mt-2 opacity-100" : "max-h-0 opacity-0"}`}
-                    >
-                      <p className="text-sm text-gray-500 leading-relaxed">
-                        {s.description.split(".")[0]}.
-                      </p>
+                      {isActive && (
+                        <HiSparkles
+                          className={`${s.color} group-hover:text-white`}
+                        />
+                      )}
                     </div>
                   </div>
                 );
@@ -213,7 +161,7 @@ export default function HowItWorks() {
           {/* RIGHT CONTENT - Scrolling Explanations */}
           <div className="lg:w-2/3 flex flex-col gap-32 pb-32">
             {steps.map((s, i) => {
-              const Icon = s.icon;
+              const StepComponent = s.component;
               return (
                 <div
                   key={i}
@@ -224,22 +172,12 @@ export default function HowItWorks() {
                   <div
                     className={`relative aspect-video rounded-3xl overflow-hidden bg-white border border-gray-100 ${s.shadow} shadow-2xl mb-10 group transition-transform duration-500 hover:scale-[1.02]`}
                   >
-                    {/* Content Placeholder */}
+                    {/* Animated Step Component */}
                     <div
-                      className={`absolute inset-0 pt-10 ${s.bg} flex items-center justify-center relative overflow-hidden`}
+                      className={`absolute inset-0 ${s.bg} flex items-center justify-center relative overflow-hidden`}
                     >
-                      <div className="absolute inset-0 opacity-20 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay" />
-
-                      {/* Animated Step-Specific Visuals */}
-                      <div className="relative z-10 flex flex-col items-center gap-6 p-8 text-center transform transition-all duration-500 group-hover:scale-110">
-                        <div
-                          className={`w-24 h-24 rounded-3xl bg-white shadow-xl flex items-center justify-center ${s.color}`}
-                        >
-                          <Icon size={48} />
-                        </div>
-                        <div className="w-48 h-2 bg-gray-200/50 rounded-full" />
-                        <div className="w-32 h-2 bg-gray-200/50 rounded-full delay-75" />
-                      </div>
+                      <div className="absolute inset-0 opacity-10 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay" />
+                      {StepComponent && <StepComponent />}
                     </div>
                   </div>
 

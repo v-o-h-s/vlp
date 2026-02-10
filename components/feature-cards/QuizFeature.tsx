@@ -20,13 +20,13 @@ export default function QuizFeature({
         <div className="bg-gray-100/50 p-1 rounded-full flex gap-1 shadow-inner backdrop-blur-sm border border-white/50">
           <button
             onClick={() => setActiveTab("quiz")}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 ${activeTab === "quiz" ? "bg-white text-gray-800 shadow-sm scale-105" : "text-gray-400 hover:text-gray-600"}`}
+            className={`cursor-pointer px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 ${activeTab === "quiz" ? "bg-white text-gray-800 shadow-sm scale-105" : "text-gray-400 hover:text-gray-600"}`}
           >
             Quiz
           </button>
           <button
             onClick={() => setActiveTab("flashcards")}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 ${activeTab === "flashcards" ? "bg-white text-gray-800 shadow-sm scale-105" : "text-gray-400 hover:text-gray-600"}`}
+            className={`cursor-pointer px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 ${activeTab === "flashcards" ? "bg-white text-gray-800 shadow-sm scale-105" : "text-gray-400 hover:text-gray-600"}`}
           >
             Flashcards
           </button>
