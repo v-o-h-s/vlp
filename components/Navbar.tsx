@@ -36,7 +36,7 @@ export default function Navbar() {
   ];
 
   // Desktop Navbar animation
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (isMobile || !desktopRef.current) return;
     const nav = desktopRef.current;
 
@@ -92,7 +92,7 @@ export default function Navbar() {
   }, [isMobile]);
 
   // Scroll spy - detect active section using ScrollTrigger
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (isMobile) return;
 
     const sectionIds = navLinks.map((link) => link.sectionId);
@@ -169,7 +169,7 @@ export default function Navbar() {
   }, [activeSection, hoveredTab, isMobile]);
 
   // Mobile menu animation
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (!mobileMenuRef.current || !mobileMenuOpen) return;
 
     const ctx = gsap.context(() => {
@@ -197,7 +197,12 @@ export default function Navbar() {
           </Link>
 
           <div className="flex items-center gap-2">
-            <button className="btn-primary text-xs px-4 py-1.5"></button>
+            <button
+              className="btn-primary text-xs px-4 py-1.5"
+              onClick={() => router.push("https://app.vollio.xyz")}
+            >
+              Sign in
+            </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-full hover:bg-gray-100 transition-colors"

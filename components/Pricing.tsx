@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { IoTicket, IoSparkles } from "react-icons/io5";
 import { FaCheck } from "react-icons/fa";
@@ -53,7 +53,7 @@ export default function Pricing() {
     "monthly",
   );
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const ctx = gsap.context(() => {
       // Header animation
       gsap.fromTo(
