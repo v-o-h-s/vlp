@@ -4,12 +4,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { features } from "@/lib/lib";
 import { HiSparkles } from "react-icons/hi";
-
+import { useIsMobile } from "@/hooks/useIsMobile";
+import { cn } from "@/lib/utils";
 export default function Features() {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-
+  const isMobile = useIsMobile();
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const { currentTarget, clientX, clientY } = e;
     const { left, top } = currentTarget.getBoundingClientRect();
@@ -72,7 +73,10 @@ export default function Features() {
     <section
       ref={sectionRef}
       id="features"
-      className="relative py-32 bg-transparent"
+      className={cn(
+        "relative py-32 bg-transparent  ",
+        isMobile ? "overflow-x-hidden" : "",
+      )}
     >
       {/* Background - Silver sheen */}
       <div className="absolute inset-0 bg-transparent" />
