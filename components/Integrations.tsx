@@ -123,7 +123,7 @@ export default function Integrations() {
     <section
       ref={sectionRef}
       id="integrations"
-      className="relative py-24 bg-white overflow-hidden"
+      className="relative py-24 bg-white overflow-x-hidden"
     >
       <div className="absolute inset-0 bg-gray-50/50" />
 
@@ -342,7 +342,7 @@ const IntegrationCard = ({
           >
             <Link href={link}>
               Learn More
-              <ChevronRight className="ml-0 !size-3.5 opacity-50" />
+              <ChevronRight className="ml-0 size-3.5! opacity-50" />
             </Link>
           </Button>
         </div>
