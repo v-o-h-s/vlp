@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/gsap";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import Image from "next/image";
 import {
   FaGithub,
   FaTwitter,
   FaLinkedin,
   FaEnvelope,
   FaCode,
+  FaExternalLinkAlt,
 } from "react-icons/fa";
 
 export default function Developer() {
@@ -15,16 +17,17 @@ export default function Developer() {
   const contentRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const ctx = gsap.context(() => {
+      // Content animation
       gsap.fromTo(
         contentRef.current,
-        { y: 30, opacity: 0 },
+        { x: -50, opacity: 0 },
         {
-          y: 0,
+          x: 0,
           opacity: 1,
-          duration: 0.8,
-          ease: "power3.out",
+          duration: 1,
+          ease: "power4.out",
           force3D: true,
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -33,16 +36,15 @@ export default function Developer() {
         },
       );
 
+      // Image animation
       gsap.fromTo(
         imageRef.current,
-        { scale: 0.9, opacity: 0, x: 20 },
+        { scale: 0.8, opacity: 0 },
         {
           scale: 1,
           opacity: 1,
-          x: 0,
-          duration: 0.8,
-          delay: 0.1,
-          ease: "power2.out",
+          duration: 1.2,
+          ease: "expo.out",
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top 80%",
@@ -51,107 +53,113 @@ export default function Developer() {
       );
     }, sectionRef);
 
-    return () => ctx.revert();
+    // Refresh ScrollTrigger
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 100);
+
+    return () => {
+      ctx.revert();
+      clearTimeout(timer);
+    };
   }, []);
 
   return (
     <section
       ref={sectionRef}
       id="developer"
-      className="relative py-24 bg-white border-t border-gray-100 overflow-hidden"
+      className="relative py-24 bg-gray-50/50 overflow-hidden developer"
     >
-      {/* Subtle Background Elements */}
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-linear-to-l from-gray-50 to-transparent skew-x-12 opacity-50 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-64 h-64 bg-indigo-50/50 rounded-full blur-3xl mix-blend-multiply pointer-events-none" />
+      {/* Background Decor */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-100/20 rounded-full blur-[100px] -mr-64 -mt-32 pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-100/20 rounded-full blur-[100px] -ml-48 -mb-32 pointer-events-none" />
 
       <div className="relative max-w-5xl mx-auto px-6 lg:px-8">
-        <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-12 lg:gap-20">
-          {/* Developer Content */}
-          <div
-            ref={contentRef}
-            className="w-full md:w-3/5 text-center md:text-left"
-          >
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
-              <FaCode size={12} /> Meet the Maker
+        {/* The Card */}
+        <div className="relative bg-white rounded-[3rem] p-10 md:p-16 shadow-[0_20px_50px_rgba(0,0,0,0.04)] border border-gray-100 overflow-hidden group">
+          {/* Subtle Inner Glow */}
+          <div className="absolute -top-24 -right-24 w-64 h-64 bg-indigo-50 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+
+          <div className="relative flex flex-col md:flex-row items-center gap-12 lg:gap-16">
+            {/* Left Column: Smaller Avatar */}
+            <div ref={imageRef} className="shrink-0">
+              <div className="relative">
+                {/* Decorative Spinning Ring */}
+                <div className="absolute -inset-4 border border-dashed border-indigo-200 rounded-full animate-[spin_30s_linear_infinite] opacity-60" />
+
+                {/* Avatar Frame */}
+                <div className="relative w-32 h-32 md:w-36 md:h-36 bg-white rounded-full p-1.5 shadow-xl border border-gray-100 overflow-hidden">
+                  <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-white shadow-inner bg-gray-50">
+                    <Image
+                      src="/assets/chud.jpg"
+                      alt="Developer"
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      sizes="(max-width: 768px) 128px, 144px"
+                      priority
+                    />
+                  </div>
+                  {/* Status Dot */}
+                  <div className="absolute bottom-2 right-2 w-5 h-5 bg-white rounded-full flex items-center justify-center shadow-lg border-2 border-white">
+                    <div className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse" />
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <h2 className="text-4xl font-bold text-gray-900 mb-2 tracking-tight">
-              Crafted with precision by{" "}
-              <span className="relative inline-block">
-                <span className="relative z-10 gradient-text-primary">
-                  Gyro
-                </span>
-                <span className="absolute bottom-1 left-0 w-full h-3 bg-indigo-100 -z-10 -rotate-1 rounded-sm"></span>
-              </span>
-            </h2>
-            <p className="text-lg text-indigo-600 font-medium mb-8">
-              Full Stack Engineer & UI Architect
-            </p>
+            {/* Right Column: Content */}
+            <div ref={contentRef} className="flex-1 text-center md:text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-indigo-50 text-indigo-600 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 border border-indigo-100/50">
+                <FaCode className="animate-pulse" /> Meet the Developer
+              </div>
 
-            <blockquote className="relative mb-10 pl-6 border-l-4 border-indigo-200 text-gray-600 italic leading-relaxed text-lg">
-              "I built Vollio with a single mission: to empower students with
-              tools that not only work flawlessly but feel magical to use.
-              Quality software should inspire."
-            </blockquote>
+              <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-6 leading-tight tracking-tight">
+                Crafted with <br className="hidden md:block" />
+                <span className="gradient-text-primary">Passion.</span>
+              </h2>
 
-            <div className="flex items-center justify-center md:justify-start gap-5">
-              <SocialLink
-                href="https://github.com"
-                icon={<FaGithub size={22} />}
-                label="GitHub"
-                color="hover:bg-gray-900 hover:border-gray-900"
-              />
-              <SocialLink
-                href="https://twitter.com"
-                icon={<FaTwitter size={22} />}
-                label="Twitter"
-                color="hover:bg-sky-500 hover:border-sky-500"
-              />
-              <SocialLink
-                href="https://linkedin.com"
-                icon={<FaLinkedin size={22} />}
-                label="LinkedIn"
-                color="hover:bg-blue-700 hover:border-blue-700"
-              />
-              <SocialLink
-                href="mailto:contact@vollio.app"
-                icon={<FaEnvelope size={20} />}
-                label="Email"
-                color="hover:bg-red-500 hover:border-red-500"
-              />
-            </div>
-          </div>
+              <p className="text-lg text-gray-600 mb-8 leading-relaxed font-medium max-w-2xl">
+                I built this platform because, as a student, I found it
+                unproductive and frustrating to switch between AI, notes, and
+                documents just to understand something or capture thoughts. My
+                study workflow was disorganized, which is why I created Vollio—a
+                platform to solve this problem once and for all.
+              </p>
 
-          {/* Developer Image */}
-          <div
-            ref={imageRef}
-            className="w-full md:w-2/5 flex justify-center md:justify-end cursor-grab active:cursor-grabbing"
-          >
-            <div className="relative group perspective-1000">
-              {/* Decorative Frame */}
-              <div className="absolute inset-4 border-2 border-dashed border-gray-300 rounded-3xl -rotate-6 transition-transform duration-500 group-hover:rotate-0" />
-              <div className="absolute inset-0 bg-indigo-600 rounded-3xl rotate-3 opacity-10 transition-transform duration-500 group-hover:rotate-6" />
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
+                <button
+                  className="cursor-pointer group relative flex items-center gap-3 px-8 py-3.5 bg-gray-900 text-white rounded-2xl font-bold transition-all duration-300 hover:shadow-2xl hover:shadow-indigo-500/20 hover:-translate-y-1"
+                  onClick={() =>
+                    (window.location.href = "mailto:dilmiabderrahmane9@gmail.com")
+                  }
+                >
+                  <FaEnvelope size={18} />
+                  Contact
+                  <FaExternalLinkAlt
+                    size={10}
+                    className="opacity-50 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                  />
+                </button>
 
-              {/* Main Card */}
-              <div className="relative w-72 h-80 bg-white rounded-3xl shadow-2xl overflow-hidden transform transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-indigo-200/50">
-                {/* Gradient Pattern instead of Photo (since we don't have one) */}
-                <div className="absolute inset-0 bg-linear-to-br from-indigo-500 via-purple-500 to-pink-500 opacity-90" />
-                <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
-
-                {/* Initials / Avatar Placeholder */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
-                  <div className="w-24 h-24 rounded-full border-4 border-white/30 bg-white/10 backdrop-blur-md flex items-center justify-center mb-4 shadow-inner">
-                    <span className="text-4xl font-bold">G</span>
-                  </div>
-                  <span className="font-mono text-xs uppercase tracking-[0.2em] opacity-80">
-                    London, UK
-                  </span>
-                  <div className="mt-8 flex gap-2">
-                    <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                    <span className="text-xs font-medium">
-                      Available for work
-                    </span>
-                  </div>
+                <div className="flex items-center gap-1">
+                  <SocialLink
+                    href="https://github.com/gyro-mc"
+                    icon={<FaGithub size={18} />}
+                    label="GitHub"
+                    color="hover:bg-gray-900"
+                  />
+                  <SocialLink
+                    href="https://twitter.com"
+                    icon={<FaTwitter size={18} />}
+                    label="Twitter"
+                    color="hover:bg-sky-500"
+                  />
+                  <SocialLink
+                    href="https://www.linkedin.com/in/dilmi-abderrahmane-861366390/"
+                    icon={<FaLinkedin size={18} />}
+                    label="LinkedIn"
+                    color="hover:bg-blue-700"
+                  />
                 </div>
               </div>
             </div>
@@ -178,7 +186,7 @@ function SocialLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`w-12 h-12 flex items-center justify-center rounded-full bg-white text-gray-500 border border-gray-200 hover:text-white transition-all duration-300 shadow-sm hover:shadow-lg hover:-translate-y-1 ${color}`}
+      className={`w-10 h-10 flex items-center justify-center rounded-xl bg-white text-gray-400 border border-gray-100 hover:text-white transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${color}`}
       aria-label={label}
     >
       {icon}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { gsap,ScrollTrigger } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { features } from "@/lib/lib";
 import { HiSparkles } from "react-icons/hi";
 
@@ -19,21 +19,24 @@ export default function Features() {
     currentTarget.style.setProperty("--mouse-y", `${y}px`);
   };
 
-  useLayoutEffect(() => {
+  useEffect(() => {
+    if (!sectionRef.current) return;
+
     const ctx = gsap.context(() => {
+      const q = gsap.utils.selector(sectionRef);
+
       // Header animation
       gsap.fromTo(
-        ".section-header",
-        { y: 60, opacity: 0 },
+        q(".section-header"),
+        { y: 40, opacity: 0 },
         {
           y: 0,
           opacity: 1,
           duration: 0.8,
           ease: "power3.out",
-          force3D: true,
           scrollTrigger: {
-            trigger: ".section-header",
-            start: "top 85%",
+            trigger: q(".section-header"),
+            start: "top 90%",
             toggleActions: "play none none reverse",
           },
         },
@@ -49,25 +52,20 @@ export default function Features() {
           backgroundSize: "100% 100%",
           duration: 1,
           ease: "power4.out",
-          stagger: 1,
+          stagger: 0.5,
           scrollTrigger: {
             trigger: card,
-            start: "top 50%",
+            start: "top 60%",
             toggleActions: "play reverse play reverse",
           },
         });
       });
     }, sectionRef);
 
-    // Force a refresh after a small delay
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 100);
+    // Initial refresh to ensure correct positions
+    ScrollTrigger.refresh();
 
-    return () => {
-      ctx.revert();
-      clearTimeout(timer);
-    };
+    return () => ctx.revert();
   }, []);
 
   return (

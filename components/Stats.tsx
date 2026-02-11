@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { gsap,ScrollTrigger } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import {
   PiBookOpenLight,
   PiBrainLight,
@@ -40,19 +40,18 @@ export default function Stats() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     // Ensure the element exists
     if (!trackRef.current || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Horizontal Scroll Movement (Right to Left) - Keep this as it's scroll-triggered
+      // Horizontal Scroll Movement (Right to Left)
       gsap.fromTo(
         trackRef.current,
         { x: "0%" },
         {
           x: "-20%",
           ease: "none",
-          force3D: true,
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top bottom",
@@ -63,15 +62,10 @@ export default function Stats() {
       );
     }, sectionRef);
 
-    // Force a refresh after a small delay
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 100);
+    // Initial refresh
+    ScrollTrigger.refresh();
 
-    return () => {
-      ctx.revert();
-      clearTimeout(timer);
-    };
+    return () => ctx.revert();
   }, []);
 
   return (

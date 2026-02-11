@@ -16,7 +16,9 @@ export default function Hero() {
   const previewRef = useRef<HTMLDivElement>(null);
   const badgeRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
+    if (!heroRef.current) return;
+
     const ctx = gsap.context(() => {
       // Main Entrance Timeline
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });

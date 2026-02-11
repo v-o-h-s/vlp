@@ -197,3 +197,40 @@ export const steps = [
     component: RecallStep,
   },
 ];
+export const faqs = [
+  {
+    question: "What types of documents does Vollio support?",
+    answer:
+      "Vollio currently exclusively supports PDF documents. This ensures the highest quality parsing and AI interaction for your study materials.",
+  },
+  {
+    question: "How accurate is the AI explanation feature?",
+    answer:
+      "Our AI is powered by state-of-the-art language models and provides highly accurate, contextual explanations. It analyzes your entire document to provide context-aware answers that are specifically tailored to your study material.",
+  },
+  {
+    question: "Can I use Vollio offline?",
+    answer:
+      "Currently, Vollio does not support offline use. An active internet connection is required to access your documents and use the AI study tools.",
+  },
+  {
+    question: "How does the flashcard generation work?",
+    answer:
+      "Vollio's AI identifies key concepts, definitions, and essential facts within your document. It then automatically creates high-quality Q&A pairs which you can export or study directly within the app.",
+  },
+  {
+    question: "What is the note-taking experience like?",
+    answer:
+      "We've built a powerful, Notion-inspired note-taking system. It offers a clean, modular interface that lives right next to your document, allowing for a seamless study-and-capture workflow.",
+  },
+  {
+    question: "What are LMS integrations?",
+    answer:
+      "LMS (Learning Management System) integrations allow Vollio to connect directly with platforms like Google Classroom, Moodle, and Canvas. This enables your course documents to sync automatically to your library without manual uploads.",
+  },
+  {
+    question: "How do I cancel my subscription?",
+    answer:
+      "Subscription cancellations are only available within the first 14 days of your purchase. Please be aware that once you cancel your subscription, you will immediately lose access to all Pro features and your account will revert to the Free tier.",
+  },
+];

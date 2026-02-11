@@ -1,93 +1,115 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/gsap";
+import { useLayoutEffect, useRef } from "react";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { FaArrowRight } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi";
+import { BiRocket } from "react-icons/bi";
 
 export default function CTA() {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         contentRef.current,
-        { y: 60, opacity: 0, scale: 0.98 },
+        { y: 60, opacity: 0, scale: 0.95 },
         {
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.8,
-          ease: "power3.out",
+          duration: 1.2,
+          ease: "expo.out",
           force3D: true,
           scrollTrigger: {
-            trigger: contentRef.current,
-            start: "top 85%",
-            toggleActions: "play none none reverse",
+            trigger: sectionRef.current,
+            start: "top 80%",
           },
         },
       );
     }, sectionRef);
 
-    return () => ctx.revert();
+    // Refresh ScrollTrigger
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 100);
+
+    return () => {
+      ctx.revert();
+      clearTimeout(timer);
+    };
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative py-24 overflow-hidden">
+    <section
+      ref={sectionRef}
+      className="relative py-24 overflow-hidden bg-white"
+    >
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
         <div
           ref={contentRef}
-          className="relative rounded-[2.5rem] overflow-hidden shadow-2xl shadow-indigo-900/20"
+          className="relative rounded-[3rem] overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.1)] bg-gray-900 border border-white/5"
         >
-          {/* Background Gradient - Pure Black */}
-          <div className="absolute inset-0 bg-black" />
+          {/* Subtle Noise/Texture */}
+          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay" />
 
-          {/* Noise Texture */}
-          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-soft-light" />
-
-          {/* Animated Glow Effects */}
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-900/40 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 opacity-50" />
-          <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-900/40 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/2 opacity-50" />
+          {/* Decorative Premium Glows */}
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" />
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-indigo-500/10 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/2" />
 
           {/* Content */}
-          <div className="relative z-10 px-8 py-20 md:px-16 md:py-28 text-center">
+          <div className="relative z-10 px-8 py-24 md:px-16 md:py-32 text-center">
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 mb-8">
-              <span className="px-4 py-1.5 rounded-full bg-white/10 text-indigo-100 border border-white/20 text-sm font-semibold flex items-center gap-2 backdrop-blur-md shadow-lg">
-                <HiSparkles size={14} className="text-yellow-300" />
-                Start Learning Smarter
+            <div className="inline-flex items-center gap-2 mb-10">
+              <span className="px-5 py-2 rounded-full bg-white/5 text-indigo-200 border border-white/10 text-xs font-black uppercase tracking-[0.2em] flex items-center gap-2 backdrop-blur-xl shadow-2xl">
+                <HiSparkles size={16} className="text-primary animate-pulse" />
+                Stop the context switching
               </span>
             </div>
 
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 max-w-4xl mx-auto leading-tight text-white tracking-tight">
-              Ready to transform how you{" "}
-              <span className="bg-clip-text text-transparent bg-linear-to-r from-indigo-200 to-white">
-                study?
+            <h2 className="text-5xl md:text-7xl font-black mb-8 max-w-4xl mx-auto leading-[1.05] text-white tracking-tight text-balance">
+              Ready to study <br />
+              <span className="gradient-text-primary">
+                without the friction?
               </span>
             </h2>
 
-            <p className="text-xl text-indigo-100/80 max-w-2xl mx-auto mb-12 leading-relaxed font-medium">
-              Join thousands of students who are already reading faster,
-              understanding deeper, and retaining more with Vollio.
+            <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-14 leading-relaxed font-medium">
+              Join students who have replaced their messy tabs with
+              Vollio&apos;s all-in-one cognitive workspace. One tool, total
+              mastery.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button className="group relative flex items-center gap-2 px-8 py-4 bg-linear-to-r from-indigo-500 to-purple-600 text-white rounded-full font-bold text-lg shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-1 transition-all duration-300">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
+              <button className="cursor-pointer group relative flex items-center gap-3 px-10 py-5 bg-white text-gray-900 rounded-2xl font-black text-lg transition-all duration-300 hover:shadow-[0_20px_40px_rgba(255,255,255,0.1)] hover:-translate-y-1">
+                <BiRocket size={20} className="text-primary" />
                 <span>Get Started Free</span>
                 <FaArrowRight
                   size={14}
-                  className="group-hover:translate-x-1 transition-transform text-indigo-100"
+                  className="group-hover:translate-x-1 transition-transform opacity-50"
                 />
               </button>
-              <button className="px-8 py-4 rounded-full bg-white/5 text-white font-semibold hover:bg-white/10 transition-all border border-white/10 hover:border-white/30 text-lg backdrop-blur-sm">
-                Schedule a Demo
+
+              <button className="cursor-pointer px-10 py-5 rounded-2xl bg-white/5 text-white font-black text-lg hover:bg-white/10 transition-all border border-white/10 hover:border-white/20 backdrop-blur-md">
+                View Demo Project
               </button>
             </div>
 
-            <p className="mt-10 text-sm text-indigo-200/60 font-medium tracking-wide">
-              No credit card required • Free forever plan available
-            </p>
+            <div className="mt-12 flex flex-wrap items-center justify-center gap-8 text-white/30 font-bold text-[10px] uppercase tracking-[0.2em]">
+              <span className="flex items-center gap-2">
+                <div className="w-1.5 h-1.5 rounded-full bg-green-500/50" />
+                No credit card required
+              </span>
+              <span className="flex items-center gap-2">
+                <div className="w-1.5 h-1.5 rounded-full bg-primary/50" />
+                Free forever tier
+              </span>
+              <span className="flex items-center gap-2">
+                <div className="w-1.5 h-1.5 rounded-full bg-purple-500/50" />
+                Instant setup
+              </span>
+            </div>
           </div>
         </div>
       </div>

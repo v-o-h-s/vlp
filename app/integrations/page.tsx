@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap,ScrollTrigger } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -46,8 +46,6 @@ const integrations: Integration[] = [
     features: [
       "Import PDFs and documents from classes",
       "Access course materials easily",
-      "AI-powered reading and highlights",
-      "Auto-generate quizzes from materials",
     ],
   },
   {
@@ -62,8 +60,6 @@ const integrations: Integration[] = [
     features: [
       "Browse & import PDFs directly",
       "Supports multiple document formats",
-      "Instant AI explanations on import",
-      "Generate flashcards automatically",
     ],
   },
   {
@@ -107,32 +103,14 @@ const integrations: Integration[] = [
     status: "coming-soon",
     features: ["Import course PDFs", "Access materials", "AI reading tools"],
   },
-  {
-    icon: SiNotion,
-    name: "Notion",
-    description:
-      "Export AI-generated flashcards, highlights, and study notes from Vollio directly to your Notion workspace.",
-    color: "text-gray-900",
-    bgGradient: "from-gray-50 to-neutral-50",
-    iconBg: "bg-gray-200",
-    status: "coming-soon",
-    features: ["Export flashcards", "Sync highlights", "Share notes"],
-  },
-  {
-    icon: SiSlack,
-    name: "Slack",
-    description:
-      "Share AI-generated summaries, key highlights, and study notes with your study group via Slack.",
-    color: "text-purple-600",
-    bgGradient: "from-purple-50 to-violet-50",
-    iconBg: "bg-purple-100",
-    status: "coming-soon",
-    features: ["Share highlights", "Export summaries", "Collaborate easily"],
-  },
 ];
+
+import { useState } from "react";
+import { LMSRequestModal } from "@/components/LMSRequestModal";
 
 export default function IntegrationsPage() {
   const pageRef = useRef<HTMLDivElement>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -384,11 +362,19 @@ export default function IntegrationsPage() {
             We're always adding new integrations. Let us know which tools you'd
             like to see connected to Vollio.
           </p>
-          <button className="btn-primary px-8 py-3 text-base">
-            Request an Integration
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="btn-primary px-8 py-3 text-base shadow-xl shadow-indigo-100"
+          >
+            Request to add your LMS
           </button>
         </div>
       </section>
+
+      <LMSRequestModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
 
       <Footer />
     </main>

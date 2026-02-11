@@ -9,65 +9,65 @@ export default function HowItWorks() {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
+  useEffect(() => {
+    // Only run on client
+    if (!sectionRef.current) return;
+
+    const ctx = gsap.context((self) => {
+      const q = gsap.utils.selector(sectionRef);
+
       // Header animation
       gsap.fromTo(
-        ".section-header",
-        { y: 60, opacity: 0 },
+        q(".section-header"),
+        { y: 30, opacity: 0 },
         {
           y: 0,
           opacity: 1,
           duration: 0.8,
           ease: "power3.out",
-          force3D: true,
           scrollTrigger: {
-            trigger: ".section-header",
-            start: "top 85%",
+            trigger: q(".section-header"),
+            start: "top 90%",
             toggleActions: "play none none reverse",
           },
         },
       );
 
-      // Card Scroll Triggers
-      const cards = gsap.utils.toArray<HTMLElement>(".how-it-works-card");
+      // Card animations and scroll tracking
+      const cards = q(".how-it-works-card");
       cards.forEach((card, index) => {
+        // Active Step Tracking
         ScrollTrigger.create({
           trigger: card,
-          start: "top center", // Trigger when top of card hits center of screen
-          end: "bottom center",
+          start: "top 40%", // Trigger slightly above center for better UX
+          end: "bottom 40%",
           onEnter: () => setActiveStep(index),
           onEnterBack: () => setActiveStep(index),
         });
 
-        // Card entrance animation
+        // Entrance Animation
         gsap.fromTo(
           card,
-          { y: 50, opacity: 0 },
+          { y: 40, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.6,
+            duration: 0.8,
             ease: "power2.out",
-            force3D: true,
             scrollTrigger: {
               trigger: card,
-              start: "top 90%",
+              start: "top 85%",
+              toggleActions: "play none none reverse",
             },
           },
         );
       });
     }, sectionRef);
 
-    // Force a refresh after a small delay to handle layout shifts
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 100);
+    // Initial refresh to ensure correct positions
+    ScrollTrigger.refresh();
 
-    return () => {
-      ctx.revert();
-      clearTimeout(timer);
-    };
+    return () => ctx.revert();
   }, []);
 
   const scrollToStep = (index: number) => {

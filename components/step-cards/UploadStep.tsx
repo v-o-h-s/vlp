@@ -21,7 +21,7 @@ export default function UploadStep() {
     },
     {
       name: "Lab Report",
-      ext: "DOCX",
+      ext: "PDF",
       color: "text-indigo-500",
       bg: "bg-indigo-50",
       size: "890 KB",

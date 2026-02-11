@@ -17,7 +17,7 @@ const plans = [
       "3 Documents included",
       "3 AI-Generated quizzes",
       "3 Smart flashcard sets",
-      "Standard AI assistance",
+      "3 AI chat messages",
     ],
     cta: "Get Started for Free",
     highlighted: false,
@@ -140,7 +140,7 @@ export default function Pricing() {
 
               <button
                 onClick={() => setBillingCycle("monthly")}
-                className={`relative z-10 w-[100px] py-2 text-sm font-semibold rounded-full transition-colors ${
+                className={`cursor-pointer relative z-10 w-[100px] py-2 text-sm font-semibold rounded-full transition-colors ${
                   billingCycle === "monthly"
                     ? "text-gray-900"
                     : "text-gray-500 hover:text-gray-700"
@@ -150,7 +150,7 @@ export default function Pricing() {
               </button>
               <button
                 onClick={() => setBillingCycle("yearly")}
-                className={`relative z-10 w-[100px] py-2 text-sm font-semibold rounded-full transition-colors ${
+                className={`cursor-pointer relative z-10 w-[100px] py-2 text-sm font-semibold rounded-full transition-colors ${
                   billingCycle === "yearly"
                     ? "text-gray-900"
                     : "text-gray-500 hover:text-gray-700"
@@ -250,7 +250,7 @@ export default function Pricing() {
 
                 {/* CTA */}
                 <button
-                  className={`w-full py-4 rounded-xl font-bold text-sm transition-all duration-300 shadow-sm hover:shadow-md ${
+                  className={`cursor-pointer w-full py-4 rounded-xl font-bold text-sm transition-all duration-300 shadow-sm hover:shadow-md ${
                     isPro
                       ? "bg-indigo-600 text-white hover:bg-indigo-700 ring-4 ring-indigo-50"
                       : "bg-white text-gray-900 border border-gray-200 hover:border-gray-300 hover:bg-gray-50"

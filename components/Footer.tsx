@@ -1,32 +1,37 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { FaTwitter, FaLinkedin, FaGithub, FaInstagram } from "react-icons/fa";
 import { IoMail, IoLocationSharp } from "react-icons/io5";
 import Link from "next/link";
 
-const footerLinks = {
-  Product: [
-    { name: "Features", href: "/#features" },
-    { name: "Pricing", href: "/pricing" },
-    { name: "Integrations", href: "#" },
-    { name: "Changelog", href: "#" },
-    { name: "Roadmap", href: "#" },
-  ],
-  Resources: [
-    { name: "Documentation", href: "#" },
+interface FooterLink {
+  name: string;
+  href: string;
+  badge?: string;
+}
+
+// Footer Link Category definitions
+import { ContactModal } from "@/components/ContactModal";
+
+const footerLinks: Record<string, FooterLink[]> = {
+  Support: [
+    { name: "Talk to Us", href: "#contact", badge: "Live" },
     { name: "Help Center", href: "#" },
-    { name: "Study Tips Blog", href: "#" },
     { name: "Community", href: "#" },
-    { name: "API", href: "#" },
+    { name: "Status", href: "#" },
   ],
-  Company: [
-    { name: "About Us", href: "#" },
-    { name: "Careers", href: "#", badge: "Hiring" },
-    { name: "Press Kit", href: "#" },
-    { name: "Contact", href: "#" },
-    { name: "Partners", href: "#" },
+
+  Explore: [
+    { name: "Product", href: "/#product" },
+    { name: "Features", href: "/#features" },
+    { name: "How It Works", href: "/#how-it-works" },
+    { name: "Integrations", href: "/#integrations" },
+    { name: "Testimonials", href: "/#testimonials" },
+    { name: "Pricing", href: "/#pricing" },
+    { name: "FAQ", href: "/#faq" },
+    { name: "Developer", href: "/#developer" },
   ],
   Legal: [
     { name: "Privacy Policy", href: "/privacy" },
@@ -45,13 +50,14 @@ const socialLinks = [
 
 export default function Footer() {
   const footerRef = useRef<HTMLElement>(null);
+  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".footer-content",
         { y: 40, opacity: 0 },
-        { 
+        {
           y: 0,
           opacity: 1,
           duration: 0.6,
@@ -62,7 +68,7 @@ export default function Footer() {
             start: "top 90%",
             toggleActions: "play none none reverse",
           },
-        }
+        },
       );
     }, footerRef);
 
@@ -135,25 +141,48 @@ export default function Footer() {
             <div key={category} className="footer-content">
               <h4 className="font-semibold text-white mb-4">{category}</h4>
               <ul className="space-y-3">
-                {links.map((link, index) => (
-                  <li key={index}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-gray-400 hover:text-primary transition-colors inline-flex items-center gap-2"
-                    >
-                      {link.name}
-                      {"badge" in link && link.badge && (
-                        <span className="px-2 py-0.5 text-xs bg-green-500/20 text-green-400 rounded-full">
-                          {link.badge}
-                        </span>
+                {links.map((link, index) => {
+                  const isContact = link.href === "#contact";
+
+                  return (
+                    <li key={index}>
+                      {isContact ? (
+                        <button
+                          onClick={() => setIsContactModalOpen(true)}
+                          className="text-sm text-gray-400 hover:text-primary transition-colors inline-flex items-center gap-2 cursor-pointer"
+                        >
+                          {link.name}
+                          {link.badge && (
+                            <span className="px-2 py-0.5 text-xs bg-green-500/20 text-green-400 rounded-full">
+                              {link.badge}
+                            </span>
+                          )}
+                        </button>
+                      ) : (
+                        <Link
+                          href={link.href}
+                          className="text-sm text-gray-400 hover:text-primary transition-colors inline-flex items-center gap-2"
+                        >
+                          {link.name}
+                          {link.badge && (
+                            <span className="px-2 py-0.5 text-xs bg-green-500/20 text-green-400 rounded-full">
+                              {link.badge}
+                            </span>
+                          )}
+                        </Link>
                       )}
-                    </Link>
-                  </li>
-                ))}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
         </div>
+
+        <ContactModal
+          isOpen={isContactModalOpen}
+          onClose={() => setIsContactModalOpen(false)}
+        />
 
         {/* Newsletter */}
         <div className="footer-content bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 mb-12 backdrop-blur-sm">

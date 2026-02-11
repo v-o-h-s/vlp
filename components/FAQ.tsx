@@ -3,49 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { IoChevronDown, IoHelpCircle } from "react-icons/io5";
-
-const faqs = [
-  {
-    question: "What types of documents does Vollio support?",
-    answer:
-      "Vollio supports PDFs, Word documents (.docx), text files, and we're adding more formats regularly. You can also import directly from Google Classroom, Google Drive, and Dropbox.",
-  },
-  {
-    question: "How accurate is the AI explanation feature?",
-    answer:
-      "Our AI is powered by state-of-the-art language models and provides highly accurate, contextual explanations. It reads your entire document to provide context-aware answers, making explanations relevant to your specific material.",
-  },
-  {
-    question: "Can I use Vollio offline?",
-    answer:
-      "Currently, AI features require an internet connection. However, you can access your saved highlights, notes, and flashcards offline. We're working on enhanced offline capabilities for future updates.",
-  },
-  {
-    question: "How does the flashcard generation work?",
-    answer:
-      "Our AI analyzes your document and automatically identifies key concepts, definitions, and important facts. It then generates high-quality question-answer pairs that you can review using spaced repetition for optimal retention.",
-  },
-  {
-    question: "Is my data secure?",
-    answer:
-      "Absolutely. We use enterprise-grade encryption for all data in transit and at rest. Your documents are stored securely, and we never share your content with third parties. You can also delete your data at any time.",
-  },
-  {
-    question: "Can I share notes with classmates?",
-    answer:
-      "Yes! With the Team plan, you can create shared document libraries, collaborate on notes in real-time, and run group study sessions. Individual users can also export and share their notes as needed.",
-  },
-  {
-    question: "What's the difference between Free and Pro?",
-    answer:
-      "Free includes 5 document uploads with basic AI features. Pro unlocks unlimited documents, advanced AI explanations, unlimited flashcards/quizzes, Google Classroom integration, and study analytics.",
-  },
-  {
-    question: "How do I cancel my subscription?",
-    answer:
-      "You can cancel anytime from your account settings. Your Pro features will remain active until the end of your billing period. No questions asked, no hidden fees.",
-  },
-];
+import { faqs } from "@/lib/lib";
 
 export default function FAQ() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -131,15 +89,15 @@ export default function FAQ() {
           {faqs.map((faq, index) => (
             <div
               key={index}
-              className={`faq-item rounded-2xl border transition-all duration-300 overflow-hidden ${
+              className={`faq-item rounded-2xl border transition-all duration-300 overflow-hidden   ${
                 openIndex === index
-                  ? "bg-white border-primary shadow-lg"
+                  ? "bg-white border-primary shadow-lg "
                   : "bg-white/60 border-gray-200 hover:bg-white hover:border-gray-300"
               }`}
             >
               <button
                 onClick={() => toggleFaq(index)}
-                className="w-full flex items-center justify-between px-6 py-5 text-left"
+                className="w-full flex items-center justify-between px-6 py-5 text-left cursor-pointer"
               >
                 <span
                   className={`font-bold text-lg transition-colors ${
