@@ -8,6 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import { useRouter } from "next/navigation";
+import { cn } from "@/lib/utils";
 
 export default function Navbar() {
   const router = useRouter();
@@ -189,7 +190,9 @@ export default function Navbar() {
       <>
         <div
           ref={mobileRef}
-          className="fixed top-4 left-4 right-4 z-50 flex items-center justify-between px-4 py-2.5 bg-white/90 backdrop-blur-md border border-gray-200 rounded-2xl shadow-lg"
+          className={cn(
+            "fixed top-4 left-4 right-4 z-50 flex items-center justify-between px-4 py-2.5 bg-white/90 backdrop-blur-md border border-gray-200 rounded-2xl shadow-lg w-[90vw]",
+          )}
         >
           <Link href="/" className="flex items-center gap-2">
             <Image src="/logo.png" alt="Vollio" width={32} height={32} />

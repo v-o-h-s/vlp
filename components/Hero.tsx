@@ -95,7 +95,7 @@ export default function Hero() {
       id="product"
       className="product relative min-h-screen pt-32 pb-20 overflow-hidden bg-background"
     >
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 hidden md:block">
         <Hyperspeed
           effectOptions={{
             distortion: "turbulentDistortion",

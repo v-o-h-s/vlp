@@ -3,8 +3,16 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "@/lib/gsap";
-import { SiGoogleclassroom, SiMoodle, SiCanvas } from "react-icons/si";
+import {
+  SiGoogleclassroom,
+  SiMoodle,
+  SiCanvas,
+  SiNotion,
+} from "react-icons/si";
 import { FaGraduationCap, FaChalkboard, FaGoogleDrive } from "react-icons/fa";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { ChevronRight } from "lucide-react";
 
 export default function Integrations() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -52,7 +60,7 @@ export default function Integrations() {
         repeat: -1,
         duration: 3,
         ease: "linear",
-          force3D: true,
+        force3D: true,
       });
     }, sectionRef);
 
@@ -63,6 +71,8 @@ export default function Integrations() {
     {
       icon: SiGoogleclassroom,
       name: "Google Classroom",
+      description:
+        "Import assignments and course materials directly from your classes.",
       color: "text-green-600",
       bg: "bg-green-50",
       x: -180,
@@ -71,6 +81,8 @@ export default function Integrations() {
     {
       icon: SiMoodle,
       name: "Moodle",
+      description:
+        "Sync course materials and lecture notes from your Moodle courses.",
       color: "text-orange-500",
       bg: "bg-orange-50",
       x: 180,
@@ -79,6 +91,8 @@ export default function Integrations() {
     {
       icon: SiCanvas,
       name: "Canvas",
+      description:
+        "Import assignments, readings, and course documents from Canvas.",
       color: "text-red-600",
       bg: "bg-red-50",
       x: -220,
@@ -87,6 +101,7 @@ export default function Integrations() {
     {
       icon: FaChalkboard,
       name: "Blackboard",
+      description: "Connect your Blackboard courses to import study materials.",
       color: "text-gray-800",
       bg: "bg-gray-50",
       x: 220,
@@ -95,6 +110,8 @@ export default function Integrations() {
     {
       icon: FaGoogleDrive,
       name: "Google Drive",
+      description:
+        "Access and import your PDFs and documents from Google Drive.",
       color: "text-blue-500",
       bg: "bg-blue-50",
       x: 0,
@@ -111,7 +128,8 @@ export default function Integrations() {
       <div className="absolute inset-0 bg-gray-50/50" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        {/* Desktop: Two-column layout with animated graph */}
+        <div className="hidden md:grid lg:grid-cols-2 gap-16 items-center">
           {/* Left Column: Text Content */}
           <div className="text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
@@ -252,7 +270,83 @@ export default function Integrations() {
             </div>
           </div>
         </div>
+
+        {/* Mobile: Card-based grid layout */}
+        <div className="md:hidden py-12">
+          <div className="text-center mb-8">
+            <h2 className="text-balance text-3xl font-semibold">
+              Import Your Documents From Anywhere
+            </h2>
+            <p className="text-gray-600 mt-4">
+              Connect Vollio with your favorite platforms to seamlessly import
+              lecture notes, PDFs, and study materials.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            {integrations.map((item, i) => (
+              <IntegrationCard
+                key={i}
+                title={item.name}
+                description={item.description}
+                link="/integrations"
+              >
+                <item.icon className={`${item.color} size-10`} />
+              </IntegrationCard>
+            ))}
+
+            {/* Add Notion for mobile */}
+            <IntegrationCard
+              title="Notion"
+              description="Import your notes and documents from Notion for AI-powered reading."
+              link="/integrations"
+            >
+              <SiNotion className="text-gray-900 size-10" />
+            </IntegrationCard>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
+
+const IntegrationCard = ({
+  title,
+  description,
+  children,
+  link = "/integrations",
+}: {
+  title: string;
+  description: string;
+  children: React.ReactNode;
+  link?: string;
+}) => {
+  return (
+    <Card className="p-6">
+      <div className="relative">
+        <div className="*:size-10">{children}</div>
+
+        <div className="space-y-2 py-6">
+          <h3 className="text-base font-medium">{title}</h3>
+          <p className="text-muted-foreground line-clamp-2 text-sm">
+            {description}
+          </p>
+        </div>
+
+        <div className="flex gap-3 border-t border-dashed pt-6">
+          <Button
+            asChild
+            variant="secondary"
+            size="sm"
+            className="gap-1 pr-2 shadow-none"
+          >
+            <Link href={link}>
+              Learn More
+              <ChevronRight className="ml-0 !size-3.5 opacity-50" />
+            </Link>
+          </Button>
+        </div>
+      </div>
+    </Card>
+  );
+};
