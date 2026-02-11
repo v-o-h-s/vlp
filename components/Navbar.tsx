@@ -191,7 +191,7 @@ export default function Navbar() {
         <div
           ref={mobileRef}
           className={cn(
-            "fixed top-4 left-4 right-4 z-50 flex items-center justify-between px-4 py-2.5 bg-white/90 backdrop-blur-md border border-gray-200 rounded-2xl shadow-lg",
+            "fixed top-4 left-4 right-4 z-50 flex items-center justify-between px-4 py-2.5 bg-white/90 backdrop-blur-md border border-gray-200 rounded-2xl shadow-lg w-[90vw] overflow-hidden",
           )}
         >
           <Link href="/" className="flex items-center gap-2">
