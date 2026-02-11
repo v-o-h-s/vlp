@@ -14,7 +14,7 @@ import ProductPreview from "../components/ProductPreview";
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-x-hidden">
+    <main className="min-h-screen ">
       <Navbar />
       <Hero />
       <ProductPreview />
