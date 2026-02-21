@@ -14,11 +14,11 @@ const testimonials = [
     gradient: "from-primary to-pink-600",
   },
   {
-    name: "",
-    role: "",
-    avatar: "MJ",
+    name: "Akhrem Akouch",
+    role: "AI Student, University of ENSIA",
+    avatar: "AA",
     rating: 5,
-    text: "",
+    text: "Quiz generation took longer than expected, but the results were accurate and the app performed well overall.",
     gradient: "from-secondary to-purple-600",
   },
   {
