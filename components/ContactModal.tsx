@@ -22,6 +22,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 
+import { toast } from "sonner";
+
 const contactFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
@@ -48,11 +50,32 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
   });
 
   const onSubmit = async (data: ContactFormValues) => {
-    console.log("Contact form submitted:", data);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    form.reset();
-    onClose();
-    alert("Message sent! We'll get back to you soon.");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send message");
+      }
+
+      toast.success("Message sent! We'll get back to you soon.", {
+        description: "Thank you for reaching out to Vollio.",
+      });
+
+      form.reset();
+      onClose();
+    } catch (error) {
+      console.error("Submission error:", error);
+      toast.error("Something went wrong.", {
+        description:
+          "Please try again later or email us directly at support@vollio.xyz",
+      });
+    }
   };
 
   return (

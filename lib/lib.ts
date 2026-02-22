@@ -47,7 +47,7 @@ export const features = [
     description: [
       {
         highlight: false,
-        text: "Read. Analyze. Annotate. Experience the power of an AI-enhanced document viewer that lives right next to your notes. ",
+        text: "Read. Analyze. Annotate. Experience an AI that knows your document better than anyone, living right next to your notes.",
       },
       {
         highlight: true,
@@ -66,16 +66,20 @@ export const features = [
     title: "Advanced Highlighting",
     description: [
       {
+        highlight: true,
+        text: "Go beyond normal highlights.",
+      },
+      {
         highlight: false,
-        text: "Interact with every word. ",
+        text: " Vollio transforms static markers into active intelligence. ",
       },
       {
         highlight: true,
-        text: "Expand your highlighting capabilities.",
+        text: "Don't just color your text—interact with it.",
       },
       {
         highlight: false,
-        text: " Instantly link selected text to your AI or notes without ever breaking your flow.",
+        text: " Select any concept to instantly cross-reference, summarize, or deep-link it to your library without ever losing your train of thought.",
       },
     ],
     gradient: "icon-gradient-3",
@@ -229,8 +233,59 @@ export const faqs = [
       "LMS (Learning Management System) integrations allow Vollio to connect directly with platforms like Google Classroom, Moodle, and Canvas. This enables your course documents to sync automatically to your library without manual uploads.",
   },
   {
-    question: "How do I cancel my subscription?",
+    question: "How is Vollio different from Google NotebookLM?",
     answer:
-      "Subscription cancellations are only available within the first 14 days of your purchase. Please be aware that once you cancel your subscription, you will immediately lose access to all Pro features and your account will revert to the Free tier.",
+      "Vollio allows you to interact visually with your document, let you highlight and save study sessions. While other tools focus mainly on chat, Vollio is built to enhance your actual reading process with a persistent workspace and deep document interaction.",
+  },
+];
+
+export const testimonials = [
+  {
+    name: "Khaled Zaabat",
+    role: "AI Student, University of ENSIA",
+    avatar: "KZ",
+    rating: 5,
+    text: "Vollio completely changed how I study for exams. The AI explanations save me hours of Googling concepts, and the auto-generated flashcards are incredibly accurate.",
+    gradient: "from-primary to-pink-600",
+  },
+  {
+    name: "Akhrem Akouch",
+    role: "AI Student, University of ENSIA",
+    avatar: "AA",
+    rating: 5,
+    text: "Quiz generation took longer than expected, but the results were accurate and the app performed well overall.",
+    gradient: "from-secondary to-purple-600",
+  },
+  {
+    name: "",
+    role: "",
+    avatar: "ER",
+    rating: 5,
+    text: "",
+    gradient: "from-cyan-400 to-blue-500",
+  },
+  {
+    name: "",
+    role: "",
+    avatar: "DK",
+    rating: 5,
+    text: "",
+    gradient: "from-purple-500 to-indigo-600",
+  },
+  {
+    name: "",
+    role: "",
+    avatar: "AP",
+    rating: 5,
+    text: "",
+    gradient: "from-primary to-cyan-400",
+  },
+  {
+    name: "",
+    role: "",
+    avatar: "JW",
+    rating: 5,
+    text: "",
+    gradient: "from-secondary to-pink-500",
   },
 ];

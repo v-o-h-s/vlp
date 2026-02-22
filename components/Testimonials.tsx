@@ -1,56 +1,7 @@
 import { FaStar, FaQuoteRight, FaUserGraduate } from "react-icons/fa";
 import TestimonialsAnimator from "@/components/TestimonialsAnimator";
-
-const testimonials = [
-  {
-    name: "Khaled Zaabat",
-    role: "AI Student, University of ENSIA",
-    avatar: "KZ",
-    rating: 5,
-    text: "Vollio completely changed how I study for exams. The AI explanations save me hours of Googling concepts, and the auto-generated flashcards are incredibly accurate.",
-    gradient: "from-primary to-pink-600",
-  },
-  {
-    name: "Akhrem Akouch",
-    role: "AI Student, University of ENSIA",
-    avatar: "AA",
-    rating: 5,
-    text: "Quiz generation took longer than expected, but the results were accurate and the app performed well overall.",
-    gradient: "from-secondary to-purple-600",
-  },
-  {
-    name: "", 
-    role: "",
-    avatar: "ER",
-    rating: 5,
-    text: "",
-    gradient: "from-cyan-400 to-blue-500",
-  },
-  {
-    name: "",
-    role: "",
-    avatar: "DK",
-    rating: 5,
-    text: "",
-    gradient: "from-purple-500 to-indigo-600",
-  },
-  {
-    name: "",
-    role: "",
-    avatar: "AP",
-    rating: 5,
-    text: "",
-    gradient: "from-primary to-cyan-400",
-  },
-  {
-    name: "",
-    role: "",
-    avatar: "JW",
-    rating: 5,
-    text: "",
-    gradient: "from-secondary to-pink-500",
-  },
-];
+import RotatingLoveText from "@/components/RotatingLoveText";
+import { testimonials } from "@/lib/lib";
 
 export default function Testimonials() {
   return (
@@ -72,7 +23,7 @@ export default function Testimonials() {
             Student Reviews
           </span>
           <h2 className="section-title">
-            Loved by <span className="gradient-text-primary">students</span>
+            Loved by <RotatingLoveText />
           </h2>
           <p className="section-subtitle mx-auto">
             See what users are saying about their Vollio experience.

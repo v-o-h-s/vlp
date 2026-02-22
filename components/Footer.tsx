@@ -7,7 +7,8 @@ import { IoMail, IoLocationSharp } from "react-icons/io5";
 import Link from "next/link";
 import Image from "next/image";
 import { ContactModal } from "@/components/ContactModal";
-
+import { Badge } from "@/components/ui/badge";
+import { toast } from "sonner";
 interface FooterLink {
   name: string;
   href: string;
@@ -105,6 +106,12 @@ export default function Footer() {
               <span className="text-xl font-bold tracking-tight text-white">
                 vollio
               </span>
+              <Badge
+                variant="secondary"
+                className="text-[9px] px-1.5 py-0 leading-none h-4 bg-primary/20 text-primary border-white/10 uppercase ml-2"
+              >
+                BETA
+              </Badge>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">
               The AI-powered document reader that helps students read less and
@@ -156,6 +163,23 @@ export default function Footer() {
                       {isContact ? (
                         <button
                           onClick={() => setIsContactModalOpen(true)}
+                          className="text-sm text-gray-400 hover:text-primary transition-colors inline-flex items-center gap-2 cursor-pointer"
+                        >
+                          {link.name}
+                          {link.badge && (
+                            <span className="px-2 py-0.5 text-xs bg-green-500/20 text-green-400 rounded-full">
+                              {link.badge}
+                            </span>
+                          )}
+                        </button>
+                      ) : link.href === "#" ? (
+                        <button
+                          onClick={() =>
+                            toast.info(`${link.name} is coming soon!`, {
+                              description:
+                                "We are currently building this feature to enhance your study experience.",
+                            })
+                          }
                           className="text-sm text-gray-400 hover:text-primary transition-colors inline-flex items-center gap-2 cursor-pointer"
                         >
                           {link.name}

@@ -9,6 +9,7 @@ import Link from "next/link";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 
 export default function Navbar() {
   const router = useRouter();
@@ -196,13 +197,21 @@ export default function Navbar() {
         >
           <Link href="/" className="flex items-center gap-2">
             <Image src="/logo.png" alt="Vollio" width={32} height={32} />
-            <span className="font-bold text-gray-900">Vollio</span>
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-gray-900">Vollio</span>
+              <Badge
+                variant="secondary"
+                className="text-[9px] px-1.5 py-0 leading-none h-4 bg-primary/10 text-primary border-primary/20"
+              >
+                BETA
+              </Badge>
+            </div>
           </Link>
 
           <div className="flex items-center gap-2">
             <button
               className="btn-primary text-xs px-4 py-1.5"
-              onClick={() => router.push("https://app.vollio.xyz")}
+              onClick={() => window.open("https://app.vollio.xyz", "_blank")}
             >
               Sign in
             </button>
@@ -284,6 +293,12 @@ export default function Navbar() {
         <span className="text-lg font-bold tracking-tight text-gray-900">
           Vollio
         </span>
+        <Badge
+          variant="secondary"
+          className="text-[9px] px-1.5 py-0 leading-none h-4 bg-primary/10 text-primary border-primary/20"
+        >
+          BETA
+        </Badge>
       </Link>
 
       {/* Navigation Links with animated indicator */}
@@ -325,7 +340,7 @@ export default function Navbar() {
       {/* CTA Button */}
       <button
         className="btn-primary py-2 text-sm px-6"
-        onClick={() => router.push("https://app.vollio.xyz")}
+        onClick={() => window.open("https://app.vollio.xyz", "_blank")}
       >
         Sign in
       </button>

@@ -119,9 +119,16 @@ export default function Integrations() {
 
             <Link
               href="/integrations"
-              className="inline-block px-8 py-3 bg-white border border-gray-200 text-gray-900 font-semibold rounded-xl hover:bg-gray-50 transition-colors shadow-xs"
+              className="group relative inline-flex items-center gap-3 px-8 h-14 bg-gray-900 text-white rounded-full font-bold text-sm overflow-hidden transition-all duration-300 hover:shadow-[0_10px_30px_rgba(0,0,0,0.1)] hover:-translate-y-0.5"
             >
-              View All Integrations
+              {/* Sliding Background */}
+              <div className="absolute right-0 top-0 h-full w-0 bg-primary transition-all duration-300 ease-out group-hover:w-full"></div>
+
+              <span className="relative z-10">View All Integrations</span>
+              <ChevronRight
+                size={16}
+                className="relative z-10 group-hover:translate-x-1 transition-transform duration-300"
+              />
             </Link>
           </div>
 

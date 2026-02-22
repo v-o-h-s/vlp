@@ -97,11 +97,11 @@ export default function Hero() {
             </div>
           </h1>
 
-          {/* Subtext */}
+          {/*  Subtext */}
           <p className="hero-subtext text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-10 leading-relaxed opacity-0">
-            The AI-powered document reader that helps you study smarter with
-            intelligent notes, instant explanations, auto-generated quizzes,
-            flashcards, and more
+            Take your highlights to another level and interact with your
+            documents like never before. No more tab-switching—just one seamless
+            workspace for your notes and AI study tools.
           </p>
 
           {/* CTA Buttons — client component for router/scroll */}

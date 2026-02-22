@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "../lib/gsap";
 import SmoothScroll from "../components/SmoothScroll";
+import { Toaster } from "@/components/ui/sonner";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -38,6 +39,7 @@ export default function RootLayout({
         className={`${GeistSans.variable} ${GeistMono.variable} ${outfit.variable} ${fraunces.variable} font-sans antialiased bg-[#E5E4E2] text-[#202124]`}
       >
         <SmoothScroll>{children}</SmoothScroll>
+        <Toaster />
         <Analytics />
       </body>
     </html>

@@ -5,6 +5,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { IoTicket, IoSparkles } from "react-icons/io5";
 import { FaCheck } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi";
+import { toast } from "sonner";
 
 const plans = [
   {
@@ -102,6 +103,13 @@ export default function Pricing() {
       clearTimeout(timer);
     };
   }, []);
+
+  const handleCtaClick = () => {
+    toast.info("Coming Soon!", {
+      description:
+        "We are putting the final touches on our payment systems. Stay tuned!",
+    });
+  };
 
   return (
     <section
@@ -250,6 +258,7 @@ export default function Pricing() {
 
                 {/* CTA */}
                 <button
+                  onClick={handleCtaClick}
                   className={`cursor-pointer w-full py-4 rounded-xl font-bold text-sm transition-all duration-300 shadow-sm hover:shadow-md ${
                     isPro
                       ? "bg-indigo-600 text-white hover:bg-indigo-700 ring-4 ring-indigo-50"
