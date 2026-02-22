@@ -1,56 +1,19 @@
-"use client";
-
-import { useLayoutEffect, useRef } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi";
 import { BiRocket } from "react-icons/bi";
+import CTAAnimator from "@/components/CTAAnimator";
 
 export default function CTA() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        contentRef.current,
-        { y: 60, opacity: 0, scale: 0.95 },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 1.2,
-          ease: "expo.out",
-          force3D: true,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-          },
-        },
-      );
-    }, sectionRef);
-
-    // Refresh ScrollTrigger
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 100);
-
-    return () => {
-      ctx.revert();
-      clearTimeout(timer);
-    };
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
+      id="cta-section"
       className="relative py-24 overflow-hidden bg-white"
     >
+      <CTAAnimator sectionId="cta-section" />
+
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        <div
-          ref={contentRef}
-          className="relative rounded-[3rem] overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.1)] bg-gray-900 border border-white/5"
-        >
+        <div className="cta-content relative rounded-[3rem] overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.1)] bg-gray-900 border border-white/5">
           {/* Subtle Noise/Texture */}
           <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay" />
 
@@ -82,14 +45,17 @@ export default function CTA() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
-              <button className="cursor-pointer group relative flex items-center gap-3 px-10 py-5 bg-white text-gray-900 rounded-2xl font-black text-lg transition-all duration-300 hover:shadow-[0_20px_40px_rgba(255,255,255,0.1)] hover:-translate-y-1">
+              <Link
+                href="https://app.vollio.xyz"
+                className="group relative flex items-center gap-3 px-10 py-5 bg-white text-gray-900 rounded-2xl font-black text-lg transition-all duration-300 hover:shadow-[0_20px_40px_rgba(255,255,255,0.1)] hover:-translate-y-1"
+              >
                 <BiRocket size={20} className="text-primary" />
                 <span>Get Started Free</span>
                 <FaArrowRight
                   size={14}
                   className="group-hover:translate-x-1 transition-transform opacity-50"
                 />
-              </button>
+              </Link>
 
               <button className="cursor-pointer px-10 py-5 rounded-2xl bg-white/5 text-white font-black text-lg hover:bg-white/10 transition-all border border-white/10 hover:border-white/20 backdrop-blur-md">
                 View Demo Project

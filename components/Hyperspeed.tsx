@@ -30,7 +30,7 @@ interface Colors {
   sticks: number;
 }
 
-interface HyperspeedOptions {
+export interface HyperspeedOptions {
   onSpeedUp?: (ev: MouseEvent | TouchEvent) => void;
   onSlowDown?: (ev: MouseEvent | TouchEvent) => void;
   distortion?: string | Distortion;
@@ -60,7 +60,7 @@ interface HyperspeedOptions {
   isHyper?: boolean;
 }
 
-interface HyperspeedProps {
+export interface HyperspeedProps {
   effectOptions?: Partial<HyperspeedOptions>;
 }
 

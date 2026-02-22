@@ -5,6 +5,8 @@ import { gsap } from "@/lib/gsap";
 import { FaTwitter, FaLinkedin, FaGithub, FaInstagram } from "react-icons/fa";
 import { IoMail, IoLocationSharp } from "react-icons/io5";
 import Link from "next/link";
+import Image from "next/image";
+import { ContactModal } from "@/components/ContactModal";
 
 interface FooterLink {
   name: string;
@@ -13,7 +15,6 @@ interface FooterLink {
 }
 
 // Footer Link Category definitions
-import { ContactModal } from "@/components/ContactModal";
 
 const footerLinks: Record<string, FooterLink[]> = {
   Support: [
@@ -92,8 +93,14 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-3 lg:col-span-2">
             <Link href="/" className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-linear-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/30">
-                <span className="text-white font-bold text-lg">V</span>
+              <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-lg shadow-primary/30 overflow-hidden">
+                <Image
+                  src="/logo.png"
+                  alt="Vollio"
+                  width={32}
+                  height={32}
+                  className="object-contain"
+                />
               </div>
               <span className="text-xl font-bold tracking-tight text-white">
                 vollio

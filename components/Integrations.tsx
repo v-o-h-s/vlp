@@ -1,8 +1,6 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { gsap } from "@/lib/gsap";
+import Image from "next/image";
+import IntegrationsAnimator from "@/components/IntegrationsAnimator";
 import {
   SiGoogleclassroom,
   SiMoodle,
@@ -15,58 +13,6 @@ import { Card } from "@/components/ui/card";
 import { ChevronRight } from "lucide-react";
 
 export default function Integrations() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Animate connections
-      gsap.fromTo(
-        ".connection-line",
-        { strokeDashoffset: 1000 },
-        {
-          strokeDashoffset: 0,
-          duration: 2,
-          ease: "power2.inOut",
-          force3D: true,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 60%",
-          },
-        },
-      );
-
-      // Animate icons
-      gsap.fromTo(
-        ".integration-icon",
-        { scale: 0, opacity: 0 },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.5,
-          stagger: 0.1,
-          ease: "back.out(1.7)",
-          delay: 0.5,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 60%",
-          },
-        },
-      );
-
-      // Pulse Animation for lines
-      gsap.to(".connection-pulse", {
-        strokeDashoffset: -200,
-        repeat: -1,
-        duration: 3,
-        ease: "linear",
-        force3D: true,
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   const integrations = [
     {
       icon: SiGoogleclassroom,
@@ -121,10 +67,10 @@ export default function Integrations() {
 
   return (
     <section
-      ref={sectionRef}
       id="integrations"
       className="relative py-24 bg-white overflow-x-hidden"
     >
+      <IntegrationsAnimator sectionId="integrations" />
       <div className="absolute inset-0 bg-gray-50/50" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
@@ -180,10 +126,7 @@ export default function Integrations() {
           </div>
 
           {/* Right Column: Connection Graph */}
-          <div
-            ref={containerRef}
-            className="relative h-[500px] w-full flex items-center justify-center"
-          >
+          <div className="relative h-[500px] w-full flex items-center justify-center">
             {/* Graph Container */}
             <div className="relative w-full h-full flex items-center justify-center">
               {/* SVG Connections Layer */}
@@ -241,10 +184,13 @@ export default function Integrations() {
               <div className="relative z-30 w-24 h-24 bg-white rounded-3xl shadow-xl flex items-center justify-center animate-blob">
                 <div className="absolute inset-0 bg-indigo-500/10 blur-xl rounded-full" />
                 {/* Logo Image */}
-                <img
+                <Image
                   src="/logo.png"
                   alt="Vollio"
-                  className="w-12 h-12 object-contain relative z-10"
+                  width={48}
+                  height={48}
+                  className="object-contain relative z-10"
+                  priority
                 />
               </div>
 

@@ -1,7 +1,4 @@
-"use client";
-
-import { useEffect, useLayoutEffect, useRef } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import StatsAnimator from "@/components/StatsAnimator";
 import {
   PiBookOpenLight,
   PiBrainLight,
@@ -37,46 +34,17 @@ const icons = [
 ];
 
 export default function Stats() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    // Ensure the element exists
-    if (!trackRef.current || !sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      // Horizontal Scroll Movement (Right to Left)
-      gsap.fromTo(
-        trackRef.current,
-        { x: "0%" },
-        {
-          x: "-20%",
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1,
-          },
-        },
-      );
-    }, sectionRef);
-
-    // Initial refresh
-    ScrollTrigger.refresh();
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
+      id="stats-section"
       className="relative py-24 overflow-hidden bg-white/50 border-y border-gray-100"
     >
+      <StatsAnimator sectionId="stats-section" trackId="stats-track" />
+
       {/* Container for the scrolling track */}
       <div className="relative w-full overflow-hidden">
         <div
-          ref={trackRef}
+          id="stats-track"
           className="flex items-center gap-16 py-4 md:gap-24 min-w-max px-10 pl-[10vw]"
         >
           {icons.map((Icon, index) => (

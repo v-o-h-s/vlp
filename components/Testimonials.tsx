@@ -1,8 +1,5 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/gsap";
 import { FaStar, FaQuoteRight, FaUserGraduate } from "react-icons/fa";
+import TestimonialsAnimator from "@/components/TestimonialsAnimator";
 
 const testimonials = [
   {
@@ -22,7 +19,7 @@ const testimonials = [
     gradient: "from-secondary to-purple-600",
   },
   {
-    name: "",
+    name: "", 
     role: "",
     avatar: "ER",
     rating: 5,
@@ -56,68 +53,20 @@ const testimonials = [
 ];
 
 export default function Testimonials() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const track1Ref = useRef<HTMLDivElement>(null);
-  const track2Ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Header animation
-      gsap.fromTo(
-        headerRef.current,
-        { y: 60, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: "power3.out",
-          force3D: true,
-          scrollTrigger: {
-            trigger: headerRef.current,
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-          },
-        },
-      );
-
-      // Row 1 (Leftward)
-      gsap.set(track1Ref.current, { xPercent: 0, force3D: true });
-      gsap.to(track1Ref.current, {
-        xPercent: -50,
-        ease: "none",
-        duration: 30,
-        force3D: true,
-        repeat: -1,
-      });
-
-      // Row 2 (Rightward)
-      gsap.set(track2Ref.current, { xPercent: -50, force3D: true });
-      gsap.to(track2Ref.current, {
-        xPercent: 0,
-        ease: "none",
-        duration: 35, // Slightly different speed for organic feel
-        force3D: true,
-        repeat: -1,
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       id="testimonials"
       className="testimonials relative py-32 overflow-hidden bg-white/50"
     >
+      <TestimonialsAnimator sectionId="testimonials" />
+
       {/* Background */}
       <div className="absolute inset-0 bg-transparent" />
       <div className="absolute inset-0 grid-pattern opacity-100 mix-blend-soft-light" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 mb-16">
         {/* Section Header */}
-        <div ref={headerRef} className="section-header text-center">
+        <div className="section-header text-center">
           <span className="section-label justify-center">
             <FaUserGraduate size={14} className="mr-2" />
             Student Reviews
@@ -143,15 +92,12 @@ export default function Testimonials() {
       >
         {/* Row 1: Leftward */}
         <div
-          ref={track1Ref}
-          className="flex gap-8 w-max testimonial-track pl-8"
+          className="flex gap-8 w-max testimonial-track testimonial-track-1 pl-8"
           style={{ willChange: "transform" }}
         >
-          {/* First set of items */}
           {testimonials.map((testimonial, index) => (
             <TestimonialCard key={`a1-${index}`} testimonial={testimonial} />
           ))}
-          {/* Second set for seamless loop */}
           {testimonials.map((testimonial, index) => (
             <TestimonialCard key={`b1-${index}`} testimonial={testimonial} />
           ))}
@@ -159,16 +105,12 @@ export default function Testimonials() {
 
         {/* Row 2: Rightward */}
         <div
-          ref={track2Ref}
-          className="flex gap-8 w-max testimonial-track pl-8"
+          className="flex gap-8 w-max testimonial-track testimonial-track-2 pl-8"
           style={{ willChange: "transform" }}
-          // Start from somewhat offset position visually if needed, but animation handles xPercent
         >
-          {/* First set of items */}
           {testimonials.map((testimonial, index) => (
             <TestimonialCard key={`a2-${index}`} testimonial={testimonial} />
           ))}
-          {/* Second set for seamless loop */}
           {testimonials.map((testimonial, index) => (
             <TestimonialCard key={`b2-${index}`} testimonial={testimonial} />
           ))}
@@ -178,7 +120,11 @@ export default function Testimonials() {
   );
 }
 
-function TestimonialCard({ testimonial }: { testimonial: any }) {
+function TestimonialCard({
+  testimonial,
+}: {
+  testimonial: (typeof testimonials)[number];
+}) {
   return (
     <div className="relative w-[400px] shrink-0 bg-white border border-gray-100 shadow-xl shadow-gray-100/50 rounded-2xl p-8 hover:shadow-2xl transition-all duration-300">
       {/* Quote Icon */}

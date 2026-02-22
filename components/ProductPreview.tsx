@@ -10,7 +10,6 @@ export default function ProductPreview() {
   const [isPlaying, setIsPlaying] = useState(false);
 
   useLayoutEffect(() => {
-
     const ctx = gsap.context(() => {
       // Main Container Expansion Animation
       gsap.fromTo(
@@ -58,6 +57,8 @@ export default function ProductPreview() {
           height={1080}
           loop
           playsInline
+          preload="none"
+          poster=""
           controls={isPlaying}
         />
       </div>
@@ -71,7 +72,7 @@ export default function ProductPreview() {
 
             {/* Play Button */}
             <div className="relative w-20 h-20 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 group-hover:bg-white/20 group-hover:border-white/40 group-hover:shadow-blue-500/20">
-              <div className="w-0 h-0 border-t-[10px] border-t-transparent border-l-[18px] border-l-white border-b-[10px] border-b-transparent ml-1" />
+              <div className="w-0 h-0 border-t-10 border-t-transparent border-l-18 border-l-white border-b-10 border-b-transparent ml-1" />
             </div>
           </div>
 

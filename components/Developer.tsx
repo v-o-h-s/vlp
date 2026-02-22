@@ -1,8 +1,5 @@
-"use client";
-
-import { useEffect, useLayoutEffect, useRef } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
 import Image from "next/image";
+import Link from "next/link";
 import {
   FaGithub,
   FaTwitter,
@@ -11,65 +8,40 @@ import {
   FaCode,
   FaExternalLinkAlt,
 } from "react-icons/fa";
+import DeveloperAnimator from "@/components/DeveloperAnimator";
+
+function SocialLink({
+  href,
+  icon,
+  label,
+  color,
+}: {
+  href: string;
+  icon: React.ReactNode;
+  label: string;
+  color: string;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`w-10 h-10 flex items-center justify-center rounded-xl bg-white text-gray-400 border border-gray-100 hover:text-white transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${color}`}
+      aria-label={label}
+    >
+      {icon}
+    </a>
+  );
+}
 
 export default function Developer() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      // Content animation
-      gsap.fromTo(
-        contentRef.current,
-        { x: -50, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power4.out",
-          force3D: true,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-          },
-        },
-      );
-
-      // Image animation
-      gsap.fromTo(
-        imageRef.current,
-        { scale: 0.8, opacity: 0 },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 1.2,
-          ease: "expo.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-          },
-        },
-      );
-    }, sectionRef);
-
-    // Refresh ScrollTrigger
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 100);
-
-    return () => {
-      ctx.revert();
-      clearTimeout(timer);
-    };
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       id="developer"
       className="relative py-24 bg-gray-50/50 overflow-hidden developer"
     >
+      <DeveloperAnimator sectionId="developer" />
+
       {/* Background Decor */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-100/20 rounded-full blur-[100px] -mr-64 -mt-32 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-100/20 rounded-full blur-[100px] -ml-48 -mb-32 pointer-events-none" />
@@ -82,7 +54,7 @@ export default function Developer() {
 
           <div className="relative flex flex-col md:flex-row items-center gap-12 lg:gap-16">
             {/* Left Column: Smaller Avatar */}
-            <div ref={imageRef} className="shrink-0">
+            <div className="dev-image shrink-0">
               <div className="relative">
                 {/* Decorative Spinning Ring */}
                 <div className="absolute -inset-4 border border-dashed border-indigo-200 rounded-full animate-[spin_30s_linear_infinite] opacity-60" />
@@ -108,7 +80,7 @@ export default function Developer() {
             </div>
 
             {/* Right Column: Content */}
-            <div ref={contentRef} className="flex-1 text-center md:text-left">
+            <div className="dev-content flex-1 text-center md:text-left">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-indigo-50 text-indigo-600 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 border border-indigo-100/50">
                 <FaCode className="animate-pulse" /> Meet the Developer
               </div>
@@ -127,11 +99,9 @@ export default function Developer() {
               </p>
 
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
-                <button
-                  className="cursor-pointer group relative flex items-center gap-3 px-8 py-3.5 bg-gray-900 text-white rounded-2xl font-bold transition-all duration-300 hover:shadow-2xl hover:shadow-indigo-500/20 hover:-translate-y-1"
-                  onClick={() =>
-                    (window.location.href = "mailto:dilmiabderrahmane9@gmail.com")
-                  }
+                <a
+                  href="mailto:dilmiabderrahmane9@gmail.com"
+                  className="group relative flex items-center gap-3 px-8 py-3.5 bg-gray-900 text-white rounded-2xl font-bold transition-all duration-300 hover:shadow-2xl hover:shadow-indigo-500/20 hover:-translate-y-1"
                 >
                   <FaEnvelope size={18} />
                   Contact
@@ -139,7 +109,7 @@ export default function Developer() {
                     size={10}
                     className="opacity-50 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
                   />
-                </button>
+                </a>
 
                 <div className="flex items-center gap-1">
                   <SocialLink
@@ -167,29 +137,5 @@ export default function Developer() {
         </div>
       </div>
     </section>
-  );
-}
-
-function SocialLink({
-  href,
-  icon,
-  label,
-  color,
-}: {
-  href: string;
-  icon: React.ReactNode;
-  label: string;
-  color: string;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`w-10 h-10 flex items-center justify-center rounded-xl bg-white text-gray-400 border border-gray-100 hover:text-white transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${color}`}
-      aria-label={label}
-    >
-      {icon}
-    </a>
   );
 }
