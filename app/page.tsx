@@ -14,7 +14,7 @@ const Integrations = dynamic(() => import("@/components/Integrations"));
 const Testimonials = dynamic(() => import("@/components/Testimonials"));
 const Pricing = dynamic(() => import("@/components/Pricing"));
 const FAQ = dynamic(() => import("@/components/FAQ"));
-const Developer = dynamic(() => import("@/components/Developer"));
+// const Developer = dynamic(() => import("@/components/Developer"));
 const CTA = dynamic(() => import("@/components/CTA"));
 const Footer = dynamic(() => import("@/components/Footer"));
 
@@ -66,9 +66,9 @@ export default function Home() {
         <FAQ />
       </Suspense>
 
-      <Suspense fallback={<SectionSkeleton className="h-[300px] my-8 mx-6" />}>
+      {/* <Suspense fallback={<SectionSkeleton className="h-[300px] my-8 mx-6" />}>
         <Developer />
-      </Suspense>
+      </Suspense> */}
 
       <Suspense fallback={<SectionSkeleton className="h-[300px] my-8 mx-6" />}>
         <CTA />

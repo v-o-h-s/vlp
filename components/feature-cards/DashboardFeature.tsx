@@ -43,7 +43,6 @@ export default function DashboardFeature({
           </div>
 
           <div className="flex flex-1 overflow-hidden">
-            
             {/* Main Content */}
             <div className="flex-1 p-5 bg-white/40 flex flex-col gap-6">
               {/* Section: Recent */}

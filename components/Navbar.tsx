@@ -33,7 +33,7 @@ export default function Navbar() {
     { name: "Testimonials", href: "/#testimonials", sectionId: "testimonials" },
     { name: "Pricing", href: "/#pricing", sectionId: "pricing" },
     { name: "FAQ", href: "/#faq", sectionId: "faq" },
-    { name: "Developer", href: "/#developer", sectionId: "developer" },
+    // { name: "Developer", href: "/#developer", sectionId: "developer" },
   ];
 
   // Desktop Navbar animation
