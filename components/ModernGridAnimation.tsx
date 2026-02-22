@@ -7,6 +7,7 @@ export default function ModernGridAnimation() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [snappedPos, setSnappedPos] = useState({ x: 0, y: 0 });
   const [isMounted, setIsMounted] = useState(false);
+  const [hasMoved, setHasMoved] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
@@ -14,6 +15,7 @@ export default function ModernGridAnimation() {
     if (!container) return;
 
     const handleMouseMove = (e: MouseEvent) => {
+      setHasMoved(true);
       const { clientX, clientY } = e;
       const { left, top, width, height } = container.getBoundingClientRect();
 
@@ -82,16 +84,18 @@ export default function ModernGridAnimation() {
       />
 
       {/* Snapped Square Highlight */}
-      <div
-        className="absolute w-16 h-16 bg-primary/10 border border-primary/30 transition-all duration-150 ease-out"
-        style={{
-          left: `${snappedPos.x}px`,
-          top: `${snappedPos.y}px`,
-          boxShadow: "0 0 20px rgba(26, 115, 232, 0.1)",
-        }}
-      >
-        <div className="absolute inset-0 bg-primary/5 animate-pulse" />
-      </div>
+      {hasMoved && (
+        <div
+          className="absolute w-16 h-16 bg-primary/10 border border-primary/30 transition-all duration-150 ease-out"
+          style={{
+            left: `${snappedPos.x}px`,
+            top: `${snappedPos.y}px`,
+            boxShadow: "0 0 20px rgba(26, 115, 232, 0.1)",
+          }}
+        >
+          <div className="absolute inset-0 bg-primary/5 animate-pulse" />
+        </div>
+      )}
 
       {/* Floating Sparkles & Depth */}
       <div className="absolute inset-0">
