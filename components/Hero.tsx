@@ -45,7 +45,7 @@ export default function Hero() {
               brokenLines: 0x60a5fa,
               leftCars: [0xff0000, 0xdc143c, 0xff4500],
               rightCars: [0x2563eb, 0x3b82f6, 0x60a5fa],
-              sticks: 0x2563eb,
+              sticks: 0x2563eb ,
             },
           }}
         /> */}
