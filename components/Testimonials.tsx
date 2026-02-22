@@ -36,14 +36,14 @@ export default function Testimonials() {
         className="relative w-full overflow-hidden py-10 space-y-8"
         style={{
           maskImage:
-            "linear-gradient(to right, transparent, black 25%, black 75%, transparent)",
+            "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
           WebkitMaskImage:
-            "linear-gradient(to right, transparent, black 25%, black 75%, transparent)",
+            "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
         }}
       >
         {/* Row 1: Leftward */}
         <div
-          className="flex gap-8 w-max testimonial-track testimonial-track-1 pl-8"
+          className="flex gap-6 md:gap-8 w-max testimonial-track testimonial-track-1 pl-6 md:pl-8"
           style={{ willChange: "transform" }}
         >
           {testimonials.map((testimonial, index) => (
@@ -56,7 +56,7 @@ export default function Testimonials() {
 
         {/* Row 2: Rightward */}
         <div
-          className="flex gap-8 w-max testimonial-track testimonial-track-2 pl-8"
+          className="flex gap-6 md:gap-8 w-max testimonial-track testimonial-track-2 pl-6 md:pl-8"
           style={{ willChange: "transform" }}
         >
           {testimonials.map((testimonial, index) => (
@@ -77,7 +77,7 @@ function TestimonialCard({
   testimonial: (typeof testimonials)[number];
 }) {
   return (
-    <div className="relative w-[400px] shrink-0 bg-white border border-gray-100 shadow-xl shadow-gray-100/50 rounded-2xl p-8 hover:shadow-2xl transition-all duration-300">
+    <div className="relative w-[320px] md:w-[400px] shrink-0 bg-white border border-gray-100 shadow-xl shadow-gray-100/50 rounded-2xl p-6 md:p-8 hover:shadow-2xl transition-all duration-300">
       {/* Quote Icon */}
       <FaQuoteRight
         size={24}

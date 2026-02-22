@@ -1,12 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import IntegrationsAnimator from "@/components/IntegrationsAnimator";
-import {
-  SiGoogleclassroom,
-  SiMoodle,
-  SiCanvas,
-  SiNotion,
-} from "react-icons/si";
+import { SiGoogleclassroom, SiMoodle, SiCanvas } from "react-icons/si";
 import { FaGraduationCap, FaChalkboard, FaGoogleDrive } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -247,15 +242,6 @@ export default function Integrations() {
                 <item.icon className={`${item.color} size-10`} />
               </IntegrationCard>
             ))}
-
-            {/* Add Notion for mobile */}
-            <IntegrationCard
-              title="Notion"
-              description="Import your notes and documents from Notion for AI-powered reading."
-              link="/integrations"
-            >
-              <SiNotion className="text-gray-900 size-10" />
-            </IntegrationCard>
           </div>
         </div>
       </div>
