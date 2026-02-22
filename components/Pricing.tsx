@@ -24,6 +24,7 @@ const plans = [
     highlighted: false,
     color: "gray",
     accent: "text-gray-900",
+    link: "https://app.vollio.xyz",
   },
   {
     name: "Pro",
@@ -43,6 +44,7 @@ const plans = [
     highlighted: true,
     color: "indigo",
     accent: "text-indigo-600",
+    link: "",
   },
 ];
 
@@ -258,7 +260,11 @@ export default function Pricing() {
 
                 {/* CTA */}
                 <button
-                  onClick={handleCtaClick}
+                  onClick={
+                    isPro
+                      ? handleCtaClick
+                      : () => window.open("https://app.vollio.xyz", "_blank")
+                  }
                   className={`cursor-pointer w-full py-4 rounded-xl font-bold text-sm transition-all duration-300 shadow-sm hover:shadow-md ${
                     isPro
                       ? "bg-indigo-600 text-white hover:bg-indigo-700 ring-4 ring-indigo-50"

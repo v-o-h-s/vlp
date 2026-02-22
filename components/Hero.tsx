@@ -1,7 +1,7 @@
 import AiBadgeAnimation from "./AiBadgeAnimation";
 import HeroAnimator from "@/components/HeroAnimator";
 import HeroButtons from "@/components/HeroButtons";
-import HyperspeedClient from "@/components/HyperspeedClient";
+import ModernGridAnimation from "@/components/ModernGridAnimation";
 
 export default function Hero() {
   return (
@@ -11,44 +11,8 @@ export default function Hero() {
     >
       <HeroAnimator />
 
-      <div className="absolute inset-0 z-0 hidden md:block">
-        {/* <HyperspeedClient
-          effectOptions={{
-            distortion: "turbulentDistortion",
-            length: 1000,
-            roadWidth: 10,
-            islandWidth: 2,
-            lanesPerRoad: 3,
-            fov: 90,
-            fovSpeedUp: 100,
-            speedUp: 2,
-            carLightsFade: 0.4,
-            totalSideLightSticks: 50,
-            lightPairsPerRoadWay: 50,
-            shoulderLinesWidthPercentage: 0.05,
-            brokenLinesWidthPercentage: 0.1,
-            brokenLinesLengthPercentage: 0.5,
-            lightStickWidth: [0.12, 0.5],
-            lightStickHeight: [1.3, 1.7],
-            movingAwaySpeed: [60, 80],
-            movingCloserSpeed: [-120, -160],
-            carLightsLength: [20, 60],
-            carLightsRadius: [0.05, 0.14],
-            carWidthPercentage: [0.3, 0.5],
-            carShiftX: [-0.2, 0.2],
-            carFloorSeparation: [0.05, 1],
-            colors: {
-              roadColor: 0xffffff,
-              islandColor: 0xe5e4e2,
-              background: 0xe5e4e2,
-              shoulderLines: 0x2563eb,
-              brokenLines: 0x60a5fa,
-              leftCars: [0xff0000, 0xdc143c, 0xff4500],
-              rightCars: [0x2563eb, 0x3b82f6, 0x60a5fa],
-              sticks: 0x2563eb ,
-            },
-          }}
-        /> */}
+      <div className="absolute inset-0 z-0">
+        <ModernGridAnimation />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
