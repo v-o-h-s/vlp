@@ -12,7 +12,7 @@ export default function Hero() {
       <HeroAnimator />
 
       <div className="absolute inset-0 z-0 hidden md:block">
-        <HyperspeedClient
+        {/* <HyperspeedClient
           effectOptions={{
             distortion: "turbulentDistortion",
             length: 1000,
@@ -48,7 +48,7 @@ export default function Hero() {
               sticks: 0x2563eb,
             },
           }}
-        />
+        /> */}
       </div>
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
